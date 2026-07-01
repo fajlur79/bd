@@ -178,11 +178,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                     className="font-bold tracking-widest uppercase text-sm"
                     style={{ fontFamily: "var(--font-quicksand)" }}
                 >
-                    {displayAge === 0
-                        ? "Hold to Make a Wish"
-                        : displayAge >= targetAge
-                          ? "Perfect!"
-                          : "Keep Holding..."}
+                    {displayAge === 0 ? "Hold" : displayAge >= targetAge ? "Perfect!" : "Keep Holding..."}
                 </span>
             </button>
         </div>
