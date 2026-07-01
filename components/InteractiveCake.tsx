@@ -8,23 +8,32 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
     const [isPressing, setIsPressing] = useState(false);
 
     const targetAge = 23;
-    const holdDuration = 2.5; // 2.5 seconds to fully complete
+    const holdDuration = 2.5; // seconds to fully complete
 
     const progress = useMotionValue(0);
     const widthPercent = useTransform(progress, v => `${(v / targetAge) * 100}%`);
 
-    const animationRef = useRef<any>(null);
+    const holdAnimationRef = useRef<any>(null);
+    const resetAnimationRef = useRef<any>(null);
     const hasTriggeredRef = useRef(false);
+    const pressingRef = useRef(false);
 
     const startPress = () => {
-        if (hasTriggeredRef.current) return;
+        if (hasTriggeredRef.current || pressingRef.current) return;
+
+        pressingRef.current = true;
         setIsPressing(true);
+
+        // stop any reset animation before continuing hold
+        if (resetAnimationRef.current) resetAnimationRef.current.stop();
 
         const currentProgress = progress.get();
         const remainingPercentage = (targetAge - currentProgress) / targetAge;
-        const remainingDuration = holdDuration * remainingPercentage;
+        const remainingDuration = holdDuration * Math.max(remainingPercentage, 0);
 
-        animationRef.current = animate(progress, targetAge, {
+        if (holdAnimationRef.current) holdAnimationRef.current.stop();
+
+        holdAnimationRef.current = animate(progress, targetAge, {
             duration: remainingDuration,
             ease: "linear",
             onUpdate: latest => {
@@ -33,6 +42,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
             onComplete: () => {
                 if (!hasTriggeredRef.current) {
                     hasTriggeredRef.current = true;
+                    pressingRef.current = false;
                     setIsPressing(false);
                     setDisplayAge(targetAge);
                     setTimeout(() => onBlowOut(), 500);
@@ -42,14 +52,17 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
     };
 
     const stopPress = () => {
-        if (hasTriggeredRef.current) return;
+        if (!pressingRef.current || hasTriggeredRef.current) return;
+
+        pressingRef.current = false;
         setIsPressing(false);
 
-        if (animationRef.current) animationRef.current.stop();
+        if (holdAnimationRef.current) holdAnimationRef.current.stop();
+        if (resetAnimationRef.current) resetAnimationRef.current.stop();
 
-        // Smoothly reset the bar to 0 if she lets go early
-        animate(progress, 0, {
-            duration: 0.4,
+        // Smooth reset if released early
+        resetAnimationRef.current = animate(progress, 0, {
+            duration: 0.35,
             ease: "easeOut",
             onUpdate: latest => {
                 setDisplayAge(Math.floor(latest));
@@ -57,9 +70,41 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
         });
     };
 
+    const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+        // left mouse button or touch/pen primary pointer
+        if (!e.isPrimary) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+
+        e.preventDefault();
+        startPress();
+    };
+
+    const handlePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+        if (!e.isPrimary) return;
+        e.preventDefault();
+        stopPress();
+    };
+
+    const handlePointerCancel = (e: React.PointerEvent<HTMLButtonElement>) => {
+        if (!e.isPrimary) return;
+        stopPress();
+    };
+
+    const handlePointerLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
+        if (!e.isPrimary) return;
+        stopPress();
+    };
+
+    const handlePointerOut = (e: React.PointerEvent<HTMLButtonElement>) => {
+        if (!e.isPrimary) return;
+        // extra fallback for some mobile browsers
+        if (isPressing) stopPress();
+    };
+
     useEffect(() => {
         return () => {
-            if (animationRef.current) animationRef.current.stop();
+            if (holdAnimationRef.current) holdAnimationRef.current.stop();
+            if (resetAnimationRef.current) resetAnimationRef.current.stop();
         };
     }, []);
 
@@ -70,7 +115,9 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                 <img
                     src="/assets/birthday-cake.gif"
                     alt="Birthday Cake"
-                    className={`w-full h-full object-contain drop-shadow-2xl transition-transform duration-[2500ms] ease-out ${isPressing ? "scale-110" : "scale-100"}`}
+                    className={`w-full h-full object-contain drop-shadow-2xl transition-transform duration-[2500ms] ease-out ${
+                        isPressing ? "scale-110" : "scale-100"
+                    }`}
                     draggable={false}
                 />
             </div>
@@ -101,25 +148,24 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                 </div>
             </div>
 
-            {/* THE HOLD-TO-WISH BUTTON (Mobile Safe) */}
+            {/* HOLD-TO-WISH BUTTON */}
             <button
-                onMouseDown={startPress}
-                onMouseUp={stopPress}
-                onMouseLeave={stopPress}
-                onTouchStart={startPress}
-                onTouchEnd={stopPress}
-                onTouchCancel={stopPress}
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                onPointerLeave={handlePointerLeave}
+                onPointerOut={handlePointerOut}
                 onContextMenu={e => {
                     e.preventDefault();
                     return false;
                 }}
                 className={`w-full py-4 rounded-xl shadow-lg border flex items-center justify-center gap-3 transition-colors duration-300 ${
                     isPressing
-                        ? "bg-[#FFB7B2] border-[#FFB7B2] text-white scale-95"
+                        ? "bg-[#FFB7B2] border-[#FFB7B2] text-white"
                         : "bg-white border-[#FFE194]/50 text-[#2D2323] hover:bg-[#FFF5F5]"
                 }`}
                 style={{
-                    touchAction: "none",
+                    touchAction: "manipulation",
                     WebkitUserSelect: "none",
                     userSelect: "none",
                     WebkitTouchCallout: "none",
