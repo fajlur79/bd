@@ -8,10 +8,12 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
     const [isPressing, setIsPressing] = useState(false);
 
     const targetAge = 23;
-    const holdDuration = 2.5; // seconds to fully complete
+    const holdDuration = 1.5; // seconds to fully complete
 
     const progress = useMotionValue(0);
-    const widthPercent = useTransform(progress, v => `${(v / targetAge) * 100}%`);
+
+    // UPDATED: Now maps 1:1. When progress is 23, the bar is exactly 23% full!
+    const widthPercent = useTransform(progress, v => `${v}%`);
 
     const holdAnimationRef = useRef<any>(null);
     const resetAnimationRef = useRef<any>(null);
@@ -122,7 +124,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                 />
             </div>
 
-            {/* THE 23% PROGRESS BAR */}
+            {/* THE PROGRESS BAR */}
             <div className="w-full pointer-events-none">
                 <div className="flex justify-between items-end px-2 mb-2">
                     <span
@@ -136,7 +138,8 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                         style={{ fontFamily: "var(--font-dancing)" }}
                     >
                         <span className="text-3xl font-bold tracking-wider">{displayAge}</span>
-                        <span className="text-lg opacity-60">/ 23</span>
+                        {/* UPDATED: Changed from / 23 to / 100 so the visual empty space makes sense */}
+                        <span className="text-lg opacity-60">/ 100</span>
                     </div>
                 </div>
 
