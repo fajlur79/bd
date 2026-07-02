@@ -13,6 +13,21 @@ const memories = [
         id: 1,
         type: "image",
         mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
+        // UPDATED: Now supports multiple decorative images!
+        decorativeImages: [
+            {
+                id: "dec-right",
+                mediaPath: "/assets/images/20260702002743.png",
+                position: "bottom-right",
+                rotation: "5deg",
+            },
+            {
+                id: "dec-left",
+                mediaPath: "/assets/images/20260702010703.png", // Change this to your new bottom-left image!
+                position: "bottom-left",
+                rotation: "-25deg", // Slight negative rotation looks natural on the left side
+            },
+        ],
         title: "Happy Birthday!",
         caption: "Welcome to your 23rd chapter.",
         bgColor: "#FFF0F2",
@@ -27,7 +42,7 @@ const memories = [
     },
     {
         id: 2,
-        type: "multi", // Uses the responsive grid/stack
+        type: "multi",
         mediaPath: "",
         title: "Memory Lane",
         caption: "So many good times.",
@@ -230,7 +245,7 @@ export default function Home() {
                         className="text-[#2D2323]/60 tracking-[0.2em] text-xs uppercase text-center max-w-[200px]"
                         style={{ fontFamily: "var(--font-quicksand)" }}
                     >
-                        Tap and hold the cake to blow out the candles
+                        Tap and hold the knife to slice the cake
                     </p>
                 </div>
             )}
@@ -272,7 +287,6 @@ export default function Home() {
                         <div className="min-h-full w-full flex flex-col items-center justify-center py-20 px-4 md:px-12">
                             {/* --- THE CLICKABLE POLAROID(S) --- */}
                             {currentMemory.type === "multi" ? (
-                                // Responsive Multi-Layout
                                 <div
                                     ref={polaroidRef}
                                     onClick={handleNextMemory}
@@ -284,7 +298,7 @@ export default function Home() {
                                             className={`relative bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 w-64 md:w-72 lg:w-80 flex-shrink-0 ${idx > 0 ? "-mt-12 md:mt-0" : ""}`}
                                             style={{
                                                 transform: `rotate(${item.rotation})`,
-                                                zIndex: idx, // 2nd on top of 1st, 3rd on top of 2nd
+                                                zIndex: idx,
                                             }}
                                         >
                                             <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
@@ -322,14 +336,29 @@ export default function Home() {
                                     ))}
                                 </div>
                             ) : (
-                                // Standard single polaroid layout
                                 <div
                                     ref={polaroidRef}
                                     onClick={handleNextMemory}
                                     className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 mb-6 cursor-pointer group select-none"
                                     style={{ transform: `rotate(${currentMemory.rotation})` }}
                                 >
+                                    {/* --- THE BACKGROUND DRAWINGS --- */}
+                                    {currentMemory.decorativeImages?.map(img => (
+                                        <img
+                                            key={img.id}
+                                            src={img.mediaPath}
+                                            alt="Decorative Background"
+                                            className={`absolute w-32 md:w-48 z-[-1] pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
+                                                img.position === "bottom-right"
+                                                    ? "-bottom-16 -right-20 md:-bottom-24 md:-right-32"
+                                                    : "-bottom-16 -left-20 md:-bottom-24 md:-left-32"
+                                            }`}
+                                            style={{ transform: `rotate(${img.rotation})` }}
+                                        />
+                                    ))}
+
                                     <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
+
                                     <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
                                         {currentMemory.type === "video" ? (
                                             <video
@@ -351,6 +380,7 @@ export default function Home() {
                                                 style={{ backgroundColor: "#FFB7B2" }}
                                             />
                                         )}
+
                                         {!isLastMemory && (
                                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
                                                 <span
@@ -366,7 +396,7 @@ export default function Home() {
                             )}
 
                             {/* Title and Caption Text Block */}
-                            <div className="h-24 flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-4">
+                            <div className="h-24 flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8">
                                 <AnimatePresence mode="wait">
                                     <motion.div
                                         key={`text-block-${currentMemory.id}`}

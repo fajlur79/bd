@@ -8,11 +8,9 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
     const [isPressing, setIsPressing] = useState(false);
 
     const targetAge = 23;
-    const holdDuration = 1.5; // seconds to fully complete
+    const holdDuration = 2.5; // seconds to fully complete
 
     const progress = useMotionValue(0);
-
-    // UPDATED: Now maps 1:1. When progress is 23, the bar is exactly 23% full!
     const widthPercent = useTransform(progress, v => `${v}%`);
 
     const holdAnimationRef = useRef<any>(null);
@@ -26,7 +24,6 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
         pressingRef.current = true;
         setIsPressing(true);
 
-        // stop any reset animation before continuing hold
         if (resetAnimationRef.current) resetAnimationRef.current.stop();
 
         const currentProgress = progress.get();
@@ -38,9 +35,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
         holdAnimationRef.current = animate(progress, targetAge, {
             duration: remainingDuration,
             ease: "linear",
-            onUpdate: latest => {
-                setDisplayAge(Math.floor(latest));
-            },
+            onUpdate: latest => setDisplayAge(Math.floor(latest)),
             onComplete: () => {
                 if (!hasTriggeredRef.current) {
                     hasTriggeredRef.current = true;
@@ -62,21 +57,16 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
         if (holdAnimationRef.current) holdAnimationRef.current.stop();
         if (resetAnimationRef.current) resetAnimationRef.current.stop();
 
-        // Smooth reset if released early
         resetAnimationRef.current = animate(progress, 0, {
             duration: 0.35,
             ease: "easeOut",
-            onUpdate: latest => {
-                setDisplayAge(Math.floor(latest));
-            },
+            onUpdate: latest => setDisplayAge(Math.floor(latest)),
         });
     };
 
     const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-        // left mouse button or touch/pen primary pointer
         if (!e.isPrimary) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
-
         e.preventDefault();
         startPress();
     };
@@ -99,7 +89,6 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
 
     const handlePointerOut = (e: React.PointerEvent<HTMLButtonElement>) => {
         if (!e.isPrimary) return;
-        // extra fallback for some mobile browsers
         if (isPressing) stopPress();
     };
 
@@ -138,7 +127,6 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                         style={{ fontFamily: "var(--font-dancing)" }}
                     >
                         <span className="text-3xl font-bold tracking-wider">{displayAge}</span>
-                        {/* UPDATED: Changed from / 23 to / 100 so the visual empty space makes sense */}
                         <span className="text-lg opacity-60">/ 100</span>
                     </div>
                 </div>
@@ -151,7 +139,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                 </div>
             </div>
 
-            {/* HOLD-TO-WISH BUTTON */}
+            {/* KNIFE-SHAPED HOLD BUTTON */}
             <button
                 onPointerDown={handlePointerDown}
                 onPointerUp={handlePointerUp}
@@ -162,27 +150,43 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                     e.preventDefault();
                     return false;
                 }}
-                className={`w-full py-4 rounded-xl shadow-lg border flex items-center justify-center gap-3 transition-colors duration-300 ${
+                className={`relative w-full h-16 shadow-lg flex items-center justify-between transition-all duration-300 overflow-hidden group ${
                     isPressing
-                        ? "bg-[#FFB7B2] border-[#FFB7B2] text-white"
-                        : "bg-white border-[#FFE194]/50 text-[#2D2323] hover:bg-[#FFF5F5]"
+                        ? "bg-gradient-to-r from-[#FFB7B2] to-[#FF8BE6] shadow-[0_0_20px_rgba(255,183,178,0.6)]"
+                        : "bg-gradient-to-r from-gray-100 via-gray-50 to-gray-200 border border-gray-300 hover:brightness-105"
                 }`}
                 style={{
                     touchAction: "manipulation",
                     WebkitUserSelect: "none",
                     userSelect: "none",
-                    WebkitTouchCallout: "none",
+                    // The CSS magic to create a knife blade shape (curved left, flat right)
+                    borderRadius: "50px 10px 10px 50px",
                     transform: isPressing ? "scale(0.96)" : "scale(1)",
-                    transition: "transform 0.2s, background-color 0.2s",
                 }}
             >
-                <span className="text-2xl drop-shadow-sm">✨</span>
-                <span
-                    className="font-bold tracking-widest uppercase text-sm"
-                    style={{ fontFamily: "var(--font-quicksand)" }}
+                {/* The Blade Section */}
+                <div className="flex-1 flex items-center justify-center gap-3 pl-4 pointer-events-none z-10">
+                    <span className="text-2xl drop-shadow-sm">🔪</span>
+                    <span
+                        className={`font-bold tracking-widest uppercase text-sm ${isPressing ? "text-white" : "text-[#2D2323]/80"}`}
+                        style={{ fontFamily: "var(--font-quicksand)" }}
+                    >
+                        {displayAge === 0 ? "Hold to Cut" : displayAge >= targetAge ? "Perfect!" : "Keep Cutting..."}
+                    </span>
+                </div>
+
+                {/* The Handle Section */}
+                <div
+                    className={`h-full w-1/4 md:w-1/5 border-l-[3px] flex items-center justify-center pointer-events-none transition-colors duration-300 ${
+                        isPressing ? "bg-[#e2699a] border-[#ffb9d4]" : "bg-[#3D2C2C] border-gray-400"
+                    }`}
                 >
-                    {displayAge === 0 ? "Hold" : displayAge >= targetAge ? "Perfect!" : "Keep Holding..."}
-                </span>
+                    {/* Knife handle rivets */}
+                    <div className="flex flex-col gap-2 opacity-50">
+                        <div className="w-1.5 h-1.5 rounded-full bg-white shadow-inner"></div>
+                        <div className="w-1.5 h-1.5 rounded-full bg-white shadow-inner"></div>
+                    </div>
+                </div>
             </button>
         </div>
     );
