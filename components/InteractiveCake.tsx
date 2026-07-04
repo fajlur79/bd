@@ -8,7 +8,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
     const [isPressing, setIsPressing] = useState(false);
 
     const targetAge = 23;
-    const holdDuration = 2.5; // seconds to fully complete
+    const holdDuration = 2.5;
 
     const progress = useMotionValue(0);
     const widthPercent = useTransform(progress, v => `${v}%`);
@@ -139,55 +139,39 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                 </div>
             </div>
 
-            {/* KNIFE-SHAPED HOLD BUTTON */}
-            <button
-                onPointerDown={handlePointerDown}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerCancel}
-                onPointerLeave={handlePointerLeave}
-                onPointerOut={handlePointerOut}
-                onContextMenu={e => {
-                    e.preventDefault();
-                    return false;
-                }}
-                className={`relative w-full h-16 shadow-lg flex items-center justify-between transition-all duration-300 overflow-hidden group ${
-                    isPressing
-                        ? "bg-gradient-to-r from-[#FFB7B2] to-[#FF8BE6] shadow-[0_0_20px_rgba(255,183,178,0.6)]"
-                        : "bg-gradient-to-r from-gray-100 via-gray-50 to-gray-200 border border-gray-300 hover:brightness-105"
-                }`}
-                style={{
-                    touchAction: "manipulation",
-                    WebkitUserSelect: "none",
-                    userSelect: "none",
-                    // The CSS magic to create a knife blade shape (curved left, flat right)
-                    borderRadius: "50px 10px 10px 50px",
-                    transform: isPressing ? "scale(0.96)" : "scale(1)",
-                }}
-            >
-                {/* The Blade Section */}
-                <div className="flex-1 flex items-center justify-center gap-3 pl-4 pointer-events-none z-10">
-                    <span className="text-2xl drop-shadow-sm">🔪</span>
-                    <span
-                        className={`font-bold tracking-widest uppercase text-sm ${isPressing ? "text-white" : "text-[#2D2323]/80"}`}
-                        style={{ fontFamily: "var(--font-quicksand)" }}
-                    >
-                        {displayAge === 0 ? "Hold to Cut" : displayAge >= targetAge ? "Perfect!" : "Keep Cutting..."}
-                    </span>
-                </div>
-
-                {/* The Handle Section */}
-                <div
-                    className={`h-full w-1/4 md:w-1/5 border-l-[3px] flex items-center justify-center pointer-events-none transition-colors duration-300 ${
-                        isPressing ? "bg-[#e2699a] border-[#ffb9d4]" : "bg-[#3D2C2C] border-gray-400"
-                    }`}
+            {/* UNIFORM HOLD BUTTON & TEXT SECTION */}
+            <div className="flex flex-col items-center justify-center gap-3 mt-2">
+                <button
+                    onPointerDown={handlePointerDown}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerCancel}
+                    onPointerLeave={handlePointerLeave}
+                    onPointerOut={handlePointerOut}
+                    onContextMenu={e => {
+                        e.preventDefault();
+                        return false;
+                    }}
+                    className="relative w-24 h-12 shadow-lg flex items-center justify-center transition-all duration-300 overflow-hidden group bg-gradient-to-r from-gray-100 via-gray-50 to-gray-200 border border-gray-300 hover:brightness-105 rounded-full"
+                    style={{
+                        touchAction: "manipulation",
+                        WebkitUserSelect: "none",
+                        userSelect: "none",
+                        transform: isPressing ? "scale(0.96)" : "scale(1)",
+                    }}
                 >
-                    {/* Knife handle rivets */}
-                    <div className="flex flex-col gap-2 opacity-50">
-                        <div className="w-1.5 h-1.5 rounded-full bg-white shadow-inner"></div>
-                        <div className="w-1.5 h-1.5 rounded-full bg-white shadow-inner"></div>
-                    </div>
-                </div>
-            </button>
+                    <span className="text-2xl drop-shadow-sm transition-transform duration-300 group-hover:-rotate-12 pointer-events-none">
+                        🔪
+                    </span>
+                </button>
+
+                {/* TEXT UNDERNEATH THE BUTTON */}
+                <span
+                    className="font-bold tracking-widest uppercase text-xs text-[#2D2323]/60 transition-colors duration-300"
+                    style={{ fontFamily: "var(--font-quicksand)" }}
+                >
+                    {displayAge === 0 ? "Hold to Cut" : displayAge >= targetAge ? "Perfect!" : "Keep Cutting..."}
+                </span>
+            </div>
         </div>
     );
 }

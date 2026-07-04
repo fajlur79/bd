@@ -13,23 +13,22 @@ const memories = [
         id: 1,
         type: "image",
         mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
-        // UPDATED: Now supports multiple decorative images!
         decorativeImages: [
             {
                 id: "dec-right",
                 mediaPath: "/assets/images/20260702002743.png",
                 position: "bottom-right",
-                rotation: "5deg",
+                rotation: "15deg",
             },
             {
                 id: "dec-left",
-                mediaPath: "/assets/images/20260702010703.png", // Change this to your new bottom-left image!
+                mediaPath: "/assets/images/20260702002743.png",
                 position: "bottom-left",
-                rotation: "-25deg", // Slight negative rotation looks natural on the left side
+                rotation: "-10deg",
             },
         ],
-        title: "Happy Birthday!",
-        caption: "Welcome to your 23rd chapter.",
+        title: "Chapter 23",
+        caption: "Welcome to your new beginning.",
         bgColor: "#FFF0F2",
         rotation: "-3deg",
         stickers: [
@@ -71,6 +70,20 @@ const memories = [
             { id: "sticker7", top: "88%", left: "6%", rotate: "14deg", emoji: "🍿" },
             { id: "sticker8", top: "82%", right: "8%", rotate: "-15deg", emoji: "⭐" },
         ],
+    },
+    {
+        id: "gift-box",
+        type: "giftbox",
+        mediaPath: "",
+        title: "A Special Gift",
+        caption: "Tap to open your surprise!",
+        bgColor: "#E8F4F8",
+        rotation: "0deg",
+        stickers: [
+            { id: "sticker-g1", top: "15%", left: "10%", rotate: "-15deg", emoji: "🎀" },
+            { id: "sticker-g2", top: "75%", right: "12%", rotate: "20deg", emoji: "🎈" },
+        ],
+        items: [],
     },
     {
         id: 3,
@@ -143,8 +156,10 @@ const AnimatedTypewriter = ({
 export default function Home() {
     const [currentPhase, setCurrentPhase] = useState<1 | 2 | 3>(1);
     const [memoryIndex, setMemoryIndex] = useState(0);
-    const polaroidRef = useRef<HTMLDivElement>(null);
+    const [showBirthdayText, setShowBirthdayText] = useState(false);
+    const [isGiftOpening, setIsGiftOpening] = useState(false);
 
+    const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
 
     useEffect(() => {
@@ -159,7 +174,7 @@ export default function Home() {
             });
 
             setTimeout(() => {
-                const duration = 3000;
+                const duration = 3500;
                 const end = Date.now() + duration;
                 const frame = () => {
                     confetti({
@@ -183,7 +198,10 @@ export default function Home() {
                 frame();
             }, 300);
 
-            const timer = setTimeout(() => setCurrentPhase(3), 4500);
+            setTimeout(() => setShowBirthdayText(true), 1500);
+            setTimeout(() => setShowBirthdayText(false), 5000);
+            const timer = setTimeout(() => setCurrentPhase(3), 6200);
+
             return () => clearTimeout(timer);
         }
     }, [currentPhase]);
@@ -191,7 +209,7 @@ export default function Home() {
     const handleBlowOut = () => setCurrentPhase(2);
 
     const handleNextMemory = () => {
-        if (polaroidRef.current) {
+        if (polaroidRef.current && currentMemory.type !== "giftbox") {
             anime({ targets: polaroidRef.current, scale: [0.95, 1], duration: 400, easing: "easeOutElastic(1, .8)" });
         }
         if (memoryIndex < memories.length - 1) {
@@ -203,10 +221,10 @@ export default function Home() {
     const handlePrevMemory = (e: React.MouseEvent) => {
         e.stopPropagation();
         if (memoryIndex > 0) {
-            if (polaroidRef.current) {
+            if (polaroidRef.current && currentMemory.type !== "giftbox") {
                 anime({
                     targets: polaroidRef.current,
-                    rotateZ: [parseFloat(currentMemory.rotation) - 5, parseFloat(currentMemory.rotation)],
+                    rotateZ: [parseFloat(currentMemory.rotation ?? "0") - 5, parseFloat(currentMemory.rotation ?? "0")],
                     duration: 400,
                     easing: "easeOutQuad",
                 });
@@ -226,8 +244,8 @@ export default function Home() {
                     currentPhase === 1 ? "#FFF0F2" : currentPhase === 3 ? currentMemory.bgColor : undefined,
             }}
         >
-            {/* PHASE 1 & 2 */}
-            {currentPhase <= 2 && (
+            {/* PHASE 1 */}
+            {currentPhase === 1 && (
                 <div
                     className="absolute inset-0 flex flex-col items-center justify-center z-10 transition-opacity duration-1000"
                     style={{ opacity: currentPhase === 1 ? 1 : 0, pointerEvents: currentPhase === 1 ? "auto" : "none" }}
@@ -241,24 +259,55 @@ export default function Home() {
                     <div className="mb-12">
                         <InteractiveCake onBlowOut={handleBlowOut} />
                     </div>
-                    <p
-                        className="text-[#2D2323]/60 tracking-[0.2em] text-xs uppercase text-center max-w-[200px]"
-                        style={{ fontFamily: "var(--font-quicksand)" }}
-                    >
-                        Tap and hold the knife to slice the cake
-                    </p>
                 </div>
             )}
 
+            {/* PHASE 2 */}
             {currentPhase === 2 && (
-                <div id="flash-overlay" className="absolute inset-0 bg-[#12121F] z-50 pointer-events-none" />
+                <>
+                    <div id="flash-overlay" className="absolute inset-0 bg-[#12121F] z-50 pointer-events-none" />
+                    <div className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none px-4">
+                        <AnimatePresence>
+                            {showBirthdayText && (
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, filter: "blur(10px)", scale: 1.1 }}
+                                    transition={{ duration: 0.8, ease: "easeOut" }}
+                                    className="text-center"
+                                >
+                                    <AnimatedTypewriter
+                                        text="Happy Birthday!"
+                                        className="font-dancing text-[5rem] md:text-[8rem] text-[#2D2323] drop-shadow-xl"
+                                        style={{ fontFamily: "var(--font-dancing)", lineHeight: "1.2" }}
+                                    />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </>
             )}
 
-            {/* PHASE 3: The Interactive Polaroid Stack */}
+            {/* PHASE 3 */}
             {currentPhase === 3 && (
                 <>
-                    {/* BACKGROUND FIXED LAYER: Stickers stay locked to screen corners */}
-                    <div className="absolute inset-0 pointer-events-none z-0">
+                    {/* NAVIGATION HINT (Fixed at top) */}
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 1.5, duration: 0.8, ease: "easeOut" }}
+                        className="absolute top-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+                    >
+                        <span
+                            className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/60 text-[#2D2323]/80 text-[10px] md:text-xs tracking-[0.2em] uppercase font-bold animate-pulse"
+                            style={{ fontFamily: "var(--font-quicksand)" }}
+                        >
+                            {currentMemory.type === "giftbox" ? "Tap Gift to Open" : "Tap Photo for Next"}
+                        </span>
+                    </motion.div>
+
+                    {/* FOREGROUND FIXED LAYER: Stickers sit ABOVE the scrapbook (z-30) */}
+                    <div className="absolute inset-0 pointer-events-none z-30">
                         {currentMemory.stickers.map((sticker, i) => (
                             <motion.div
                                 key={`${currentMemory.id}-${sticker.id}`}
@@ -272,34 +321,67 @@ export default function Home() {
                                     y: { duration: 3 + (i % 2), repeat: Infinity, ease: "easeInOut", delay: i * 0.2 },
                                 }}
                             >
-                                <div className="text-3xl md:text-5xl bg-white/70 backdrop-blur-md border border-white p-3 md:p-4 rounded-full shadow-lg cursor-default pointer-events-auto hover:scale-110 transition-transform">
+                                <div className="text-4xl md:text-6xl cursor-default pointer-events-auto hover:scale-110 transition-transform drop-shadow-lg">
                                     {sticker.emoji}
                                 </div>
                             </motion.div>
                         ))}
                     </div>
 
-                    {/* FOREGROUND SCROLL LAYER: The Scrapbooks/Polaroids */}
+                    {/* FOREGROUND SCROLL LAYER (z-10) */}
                     <div
                         id="memory-scroll-container"
                         className="absolute inset-0 overflow-y-auto overflow-x-hidden z-10 animate-in fade-in duration-1000 custom-scrollbar"
                     >
                         <div className="min-h-full w-full flex flex-col items-center justify-center py-20 px-4 md:px-12">
-                            {/* --- THE CLICKABLE POLAROID(S) --- */}
-                            {currentMemory.type === "multi" ? (
+                            {/* --- THE GIFT BOX RENDERER --- */}
+                            {currentMemory.type === "giftbox" ? (
+                                <div className="relative z-10 flex flex-col items-center justify-center min-h-[50vh] w-full">
+                                    <motion.div
+                                        onClick={() => {
+                                            if (isGiftOpening) return;
+                                            setIsGiftOpening(true);
+
+                                            confetti({
+                                                particleCount: 150,
+                                                spread: 100,
+                                                origin: { y: 0.4 },
+                                                colors: ["#FFB7B2", "#FFE194", "#FFF5F5", "#FFC0CB"],
+                                                zIndex: 9999,
+                                            });
+
+                                            setTimeout(() => {
+                                                handleNextMemory();
+                                                setIsGiftOpening(false);
+                                            }, 1200);
+                                        }}
+                                        className="relative flex flex-col items-center justify-center cursor-pointer group"
+                                        animate={
+                                            isGiftOpening
+                                                ? { scale: [1, 1.2, 0], rotate: [0, -10, 10, -10, 0] }
+                                                : { scale: 1, rotate: 0 }
+                                        }
+                                        transition={
+                                            isGiftOpening ? { duration: 0.8, ease: "easeInOut" } : { duration: 0 }
+                                        }
+                                    >
+                                        <span className="text-[120px] md:text-[160px] drop-shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                            🎁
+                                        </span>
+                                    </motion.div>
+                                </div>
+                            ) : currentMemory.type === "multi" ? (
+                                /* --- THE MULTI CLICKABLE POLAROID --- */
                                 <div
                                     ref={polaroidRef}
                                     onClick={handleNextMemory}
-                                    className="relative z-10 flex flex-col md:flex-row items-center justify-center md:flex-wrap lg:flex-nowrap md:gap-6 lg:gap-10 mb-6 cursor-pointer group select-none w-full max-w-7xl"
+                                    className="relative z-10 flex flex-col md:flex-row items-center justify-center md:flex-wrap lg:flex-nowrap md:gap-6 lg:gap-10 mb-6 cursor-pointer group select-none w-full max-w-7xl mt-8 md:mt-12"
                                 >
                                     {currentMemory.items?.map((item, idx) => (
                                         <div
                                             key={item.id}
                                             className={`relative bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 w-64 md:w-72 lg:w-80 flex-shrink-0 ${idx > 0 ? "-mt-12 md:mt-0" : ""}`}
-                                            style={{
-                                                transform: `rotate(${item.rotation})`,
-                                                zIndex: idx,
-                                            }}
+                                            style={{ transform: `rotate(${item.rotation})`, zIndex: idx }}
                                         >
                                             <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
                                             <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
@@ -336,10 +418,11 @@ export default function Home() {
                                     ))}
                                 </div>
                             ) : (
+                                /* --- THE STANDARD SINGLE POLAROID --- */
                                 <div
                                     ref={polaroidRef}
                                     onClick={handleNextMemory}
-                                    className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 mb-6 cursor-pointer group select-none"
+                                    className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 mb-6 cursor-pointer group select-none mt-8 md:mt-12"
                                     style={{ transform: `rotate(${currentMemory.rotation})` }}
                                 >
                                     {/* --- THE BACKGROUND DRAWINGS --- */}

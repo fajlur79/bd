@@ -28,19 +28,32 @@ export default function FloatingBalloons() {
         const elements = document.querySelectorAll(".floating-balloon");
 
         elements.forEach(el => {
+            // Assign a consistent baseline speed for each balloon
+            const fullDuration = anime.random(6000, 12000);
+
             const launchBalloon = (isInitialLaunch = false) => {
-                // Instantly teleport below screen and reset rotation
-                anime.set(el, { translateY: "120vh", rotate: 0 });
+                // If it's the first render, scatter them randomly across the screen height.
+                // Otherwise, start them perfectly below the screen.
+                const startY = isInitialLaunch ? anime.random(-50, 120) : 120;
+                const endY = -150;
+
+                // We must calculate a proportional duration for the first launch.
+                // If a balloon starts halfway up the screen, it should only take half the time to reach the top!
+                const distanceRatio = (startY - endY) / (120 - endY);
+                const actualDuration = isInitialLaunch ? fullDuration * distanceRatio : fullDuration;
+
+                // Instantly teleport to the calculated starting height
+                anime.set(el, { translateY: `${startY}vh`, rotate: anime.random(-15, 15) });
 
                 anime({
                     targets: el,
-                    translateY: ["120vh", "-150vh"],
-                    // Add horizontal sway AND a slight tilt to mimic wind resistance
+                    translateY: [`${startY}vh`, `${endY}vh`],
+                    // Horizontal sway and tilt
                     translateX: () => anime.random(-60, 60),
                     rotate: () => anime.random(-15, 15),
-                    duration: anime.random(5000, 9000),
+                    duration: actualDuration,
                     easing: "linear",
-                    delay: isInitialLaunch ? anime.random(0, 4000) : 0,
+                    // Loop it back to the bottom when it hits the top
                     complete: () => launchBalloon(false),
                 });
             };
