@@ -9,36 +9,7 @@ import InteractiveCake from "../components/InteractiveCake";
 
 // --- The Memory Data ---
 const memories = [
-    {
-        id: 1,
-        type: "image",
-        mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
-        decorativeImages: [
-            {
-                id: "dec-right",
-                mediaPath: "/assets/images/20260702002743.png",
-                position: "bottom-right",
-                rotation: "15deg",
-            },
-            {
-                id: "dec-left",
-                mediaPath: "/assets/images/20260702002743.png",
-                position: "bottom-left",
-                rotation: "-10deg",
-            },
-        ],
-        title: "Chapter 23",
-        caption: "Welcome to your new beginning.",
-        bgColor: "#FFF0F2",
-        rotation: "-3deg",
-        stickers: [
-            { id: "sticker1", top: "12%", left: "6%", rotate: "-12deg", emoji: "✨" },
-            { id: "sticker2", top: "15%", right: "8%", rotate: "15deg", emoji: "🎉" },
-            { id: "sticker3", top: "75%", left: "8%", rotate: "-18deg", emoji: "🌸" },
-            { id: "sticker4", top: "70%", right: "6%", rotate: "22deg", emoji: "💌" },
-        ],
-        items: [],
-    },
+    // 1. MEMORY LANE IS NOW FIRST (Moved from index 1 to index 0)
     {
         id: 2,
         type: "multi",
@@ -71,6 +42,38 @@ const memories = [
             { id: "sticker8", top: "82%", right: "8%", rotate: "-15deg", emoji: "⭐" },
         ],
     },
+    // 2. CHAPTER 23 IS NOW SECOND (Moved from index 0 to index 1)
+    {
+        id: 1,
+        type: "image",
+        mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
+        decorativeImages: [
+            {
+                id: "dec-right",
+                mediaPath: "/assets/images/20260702002743.png",
+                position: "bottom-right",
+                rotation: "-5deg",
+            },
+            {
+                id: "dec-left",
+                mediaPath: "/assets/images/20260702010703.png",
+                position: "bottom-left",
+                rotation: "-25deg",
+            },
+        ],
+        title: "Chapter 23",
+        caption: "Welcome to your new beginning.",
+        bgColor: "#FFF0F2",
+        rotation: "-3deg",
+        stickers: [
+            { id: "sticker1", top: "12%", left: "6%", rotate: "-12deg", emoji: "✨" },
+            { id: "sticker2", top: "15%", right: "8%", rotate: "15deg", emoji: "🎉" },
+            { id: "sticker3", top: "75%", left: "8%", rotate: "-18deg", emoji: "🌸" },
+            { id: "sticker4", top: "70%", right: "6%", rotate: "22deg", emoji: "💌" },
+        ],
+        items: [],
+    },
+    // 3. THE GIFT BOX
     {
         id: "gift-box",
         type: "giftbox",
@@ -85,6 +88,7 @@ const memories = [
         ],
         items: [],
     },
+    // 4. COFFEE RUNS
     {
         id: 3,
         type: "image",
@@ -101,6 +105,7 @@ const memories = [
         ],
         items: [],
     },
+    // 5. TO MANY MORE
     {
         id: 4,
         type: "image",
@@ -368,6 +373,15 @@ export default function Home() {
                                         <span className="text-[120px] md:text-[160px] drop-shadow-2xl group-hover:scale-110 transition-transform duration-300">
                                             🎁
                                         </span>
+
+                                        {!isGiftOpening && (
+                                            <div
+                                                className="mt-6 bg-white/90 backdrop-blur-md px-6 py-2 rounded-full shadow-lg border border-white/50 text-[#2D2323] text-sm uppercase tracking-widest font-bold animate-pulse"
+                                                style={{ fontFamily: "var(--font-quicksand)" }}
+                                            >
+                                                Tap to Open
+                                            </div>
+                                        )}
                                     </motion.div>
                                 </div>
                             ) : currentMemory.type === "multi" ? (
@@ -521,7 +535,7 @@ export default function Home() {
                     </div>
 
                     {/* TOP FIXED OVERLAY: Balloons floating above everything else */}
-                    {memoryIndex === 0 && (
+                    {memoryIndex === 1 && (
                         <div className="absolute inset-0 pointer-events-none z-50">
                             <FloatingBalloons />
                         </div>
