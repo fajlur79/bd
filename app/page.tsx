@@ -47,8 +47,8 @@ const memories: Memory[] = [
         id: "2-a",
         type: "image",
         mediaPath: "/assets/sticker5.gif",
-        title: "Memory Lane",
-        caption: "So many good times.",
+        title: "yaayyy........",
+        caption: "",
         bgColor: "#FFF3E0",
         rotation: "2deg",
         stickers: [
@@ -61,10 +61,10 @@ const memories: Memory[] = [
         id: "2-b",
         type: "video",
         mediaPath: "/assets/video_2026-07-01_20-51-02.mp4",
-        title: "Memory Lane",
-        caption: "So many good times.",
+        title: "Le paglu Dance Dance 😂",
+        caption: ".",
         bgColor: "#FFF3E0",
-        rotation: "-3deg",
+        rotation: "3deg",
         stickers: [{ id: "sticker7", top: "88%", left: "6%", rotate: "14deg", emoji: "🍿" }],
         items: [],
     },
@@ -72,8 +72,8 @@ const memories: Memory[] = [
         id: "2-c",
         type: "video",
         mediaPath: "/assets/video_2026-07-01_20-51-37.mp4",
-        title: "Memory Lane",
-        caption: "So many good times.",
+        title: "👻👻👻👻👻",
+        caption: "",
         bgColor: "#FFF3E0",
         rotation: "1deg",
         stickers: [{ id: "sticker8", top: "82%", right: "8%", rotate: "-15deg", emoji: "⭐" }],
@@ -100,15 +100,16 @@ const memories: Memory[] = [
             },
         ],
         title: "Happy Birthday!!!",
-        caption: "Welcome to your new beginning.",
+        caption:
+            "Vey very Happy Birthday to my dearest bestfriend....\nMay Allah give you prosperity, Good health and most importantly metal peace 🕊️ 🕊️.",
         // bgColor: "#FFF0F2",
         bgColor: "#FCE4EC",
         rotation: "-3deg",
         stickers: [
             { id: "sticker1", top: "12%", left: "6%", rotate: "-12deg", emoji: "✨" },
             { id: "sticker2", top: "15%", right: "8%", rotate: "15deg", emoji: "🎉" },
-            { id: "sticker3", top: "75%", left: "8%", rotate: "-18deg", emoji: "🌸" },
-            { id: "sticker4", top: "70%", right: "6%", rotate: "22deg", emoji: "💌" },
+            { id: "sticker3", top: "61%", left: "8%", rotate: "-18deg", emoji: "🌸" },
+            { id: "sticker4", top: "64%", right: "6%", rotate: "22deg", emoji: "💌" },
         ],
         items: [],
     },
@@ -118,7 +119,7 @@ const memories: Memory[] = [
         id: "gift-box",
         type: "giftbox",
         mediaPath: "",
-        title: "A Special Gift",
+        title: "Your Birthday Gift",
         caption: "Tap to open your surprise!",
         bgColor: "#E8F4F8",
         rotation: "0deg",
@@ -134,15 +135,16 @@ const memories: Memory[] = [
         id: 3,
         type: "image",
         mediaPath: "/assets/images/photo_2026-07-06_16-17-15.jpg",
-        title: "Coffee Runs",
-        caption: "Fueling our endless conversations.",
-        bgColor: "#F3E5F5",
+        title: "Here's a little gift 🎁",
+        caption:
+            "I know It's incomplete and not much of  a gift.\nBut I couldn't draw your face 🥲😭 and amar gal khawar kono icche nei tai etai gift 😁.\nToke kichu dile to abar tor mood kharab hoye jai.R mniteo tor chehara draw korle puro photo tai kharap hoye jeto 😂😂😜🤪.",
+        bgColor: "#fce3f3",
         rotation: "-2deg",
         stickers: [
-            { id: "sticker9", top: "14%", left: "8%", rotate: "-25deg", emoji: "☕" },
-            { id: "sticker10", top: "18%", right: "6%", rotate: "18deg", emoji: "🤎" },
-            { id: "sticker11", top: "74%", left: "10%", rotate: "-15deg", emoji: "🌿" },
-            { id: "sticker12", top: "78%", right: "8%", rotate: "12deg", emoji: "🥐" },
+            { id: "sticker9", top: "14%", left: "8%", rotate: "-25deg", emoji: "🌿" },
+            { id: "sticker10", top: "18%", right: "6%", rotate: "18deg", emoji: "🥐" },
+            { id: "sticker11", top: "74%", left: "10%", rotate: "-15deg", emoji: "" },
+            { id: "sticker12", top: "78%", right: "8%", rotate: "12deg", emoji: "" },
         ],
         items: [],
     },
@@ -152,20 +154,22 @@ const memories: Memory[] = [
         id: 4,
         type: "image",
         mediaPath: "/assets/images/photo_2026-07-04_16-46-07.jpg",
-        title: "To Many More",
-        caption: "Cheers to everything ahead of us.",
+        title: "🥴🥴🥱",
+        caption:
+            "Onek holo R ki dekhbi 😮‍💨. Ta ta 👋👋👋\nI could be more creative but time pachillam na 😵‍💫😵‍💫 \n& Toke bestfriend bola te jodi offend hoye thakis to Sorry!!! And also sorry for my bad communication skills 😭. I don't know what to call you anymore so I addressed you what I used to do , please don't mind.\nBut to me you are always very special.\nEnjoy your day 😸😸.\nBye !!!",
         bgColor: "#E3F2FD",
         rotation: "3deg",
         stickers: [
-            { id: "sticker13", top: "12%", left: "6%", rotate: "15deg", emoji: "🥂" },
-            { id: "sticker14", top: "10%", right: "8%", rotate: "-12deg", emoji: "🌟" },
-            { id: "sticker15", top: "75%", left: "8%", rotate: "20deg", emoji: "🚀" },
-            { id: "sticker16", top: "70%", right: "6%", rotate: "-18deg", emoji: "💖" },
+            { id: "sticker13", top: "12%", left: "6%", rotate: "15deg", emoji: "" },
+            { id: "sticker14", top: "10%", right: "8%", rotate: "-12deg", emoji: "" },
+            { id: "sticker15", top: "75%", left: "8%", rotate: "20deg", emoji: "" },
+            { id: "sticker16", top: "70%", right: "6%", rotate: "-18deg", emoji: "" },
         ],
         items: [],
     },
 ];
 
+// --- Custom Text Animations ---
 // --- Custom Text Animations ---
 const AnimatedTypewriter = ({
     text,
@@ -191,11 +195,16 @@ const AnimatedTypewriter = ({
                 visible: { opacity: 1, transition: { staggerChildren: 0.04, delayChildren: delay } },
             }}
         >
-            {characters.map((char, index) => (
-                <motion.span key={index} variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
-                    {char}
-                </motion.span>
-            ))}
+            {characters.map((char, index) =>
+                // NEW: If the character is a newline, render a line break
+                char === "\n" ? (
+                    <br key={index} />
+                ) : (
+                    <motion.span key={index} variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
+                        {char}
+                    </motion.span>
+                ),
+            )}
         </motion.p>
     );
 };
@@ -211,6 +220,8 @@ export default function Home() {
 
     const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
+    // 0.3s (initial delay) + (0.04s per character) + 0.2s (a tiny breathing room at the end)
+    const buttonAppearanceDelay = 0.3 + (currentMemory.caption?.length || 0) * 0.04 + 0.2;
 
     useEffect(() => {
         if (currentPhase === 2) {
@@ -387,160 +398,164 @@ export default function Home() {
                         id="memory-scroll-container"
                         className="absolute inset-0 overflow-y-auto overflow-x-hidden z-10 animate-in fade-in duration-1000 custom-scrollbar"
                     >
-                        <div className="min-h-full w-full flex flex-col items-center justify-center py-20 px-4 md:px-12">
-                            {/* --- THE GIFT BOX RENDERER --- */}
-                            {currentMemory.type === "giftbox" ? (
-                                <div className="relative z-10 flex flex-col items-center justify-center min-h-[50vh] w-full">
-                                    <motion.div
-                                        onClick={() => {
-                                            if (isGiftOpening) return;
-                                            setIsGiftOpening(true);
+                        {/* FIX 1: Changed `justify-center` to `justify-start pt-24 md:pt-32` to anchor content from the top of the screen */}
+                        <div className="min-h-full w-full flex flex-col items-center justify-start pt-24 md:pt-32 pb-20 px-4 md:px-12">
+                            {/* FIX 2: A dedicated, fixed-height wrapper div just for the images to lock them in place */}
+                            <div className="w-full flex items-center justify-center min-h-[450px] md:min-h-[550px]">
+                                {/* --- THE GIFT BOX RENDERER --- */}
+                                {currentMemory.type === "giftbox" ? (
+                                    <div className="relative z-10 flex flex-col items-center justify-center w-full">
+                                        <motion.div
+                                            onClick={() => {
+                                                if (isGiftOpening) return;
+                                                setIsGiftOpening(true);
 
-                                            confetti({
-                                                particleCount: 150,
-                                                spread: 100,
-                                                origin: { y: 0.4 },
-                                                colors: ["#FFB7B2", "#FFE194", "#FFF5F5", "#FFC0CB"],
-                                                zIndex: 9999,
-                                            });
+                                                confetti({
+                                                    particleCount: 150,
+                                                    spread: 100,
+                                                    origin: { y: 0.4 },
+                                                    colors: ["#FFB7B2", "#FFE194", "#FFF5F5", "#FFC0CB"],
+                                                    zIndex: 9999,
+                                                });
 
-                                            setTimeout(() => {
-                                                handleNextMemory();
-                                                setIsGiftOpening(false);
-                                            }, 1200);
-                                        }}
-                                        className="relative flex flex-col items-center justify-center cursor-pointer group"
-                                        animate={
-                                            isGiftOpening
-                                                ? { scale: [1, 1.2, 0], rotate: [0, -10, 10, -10, 0] }
-                                                : { scale: 1, rotate: 0 }
-                                        }
-                                        transition={
-                                            isGiftOpening ? { duration: 0.8, ease: "easeInOut" } : { duration: 0 }
-                                        }
-                                    >
-                                        <span className="text-[120px] md:text-[160px] drop-shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                                            🎁
-                                        </span>
-
-                                        {!isGiftOpening && (
-                                            <div
-                                                className="mt-6 bg-white/90 backdrop-blur-md px-6 py-2 rounded-full shadow-lg border border-white/50 text-[#2D2323] text-sm uppercase tracking-widest font-bold animate-pulse"
-                                                style={{ fontFamily: "var(--font-quicksand)" }}
-                                            >
-                                                Tap to Open
-                                            </div>
-                                        )}
-                                    </motion.div>
-                                </div>
-                            ) : currentMemory.type === "multi" ? (
-                                /* --- THE MULTI CLICKABLE POLAROID (Preserved just in case) --- */
-                                <div
-                                    ref={polaroidRef}
-                                    onClick={handleNextMemory}
-                                    className="relative z-10 flex flex-col md:flex-row items-center justify-center md:flex-wrap lg:flex-nowrap md:gap-6 lg:gap-10 mb-6 cursor-pointer group select-none w-full max-w-7xl mt-8 md:mt-12"
-                                >
-                                    {currentMemory.items?.map((item, idx) => (
-                                        <div
-                                            key={item.id}
-                                            className={`relative bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 w-64 md:w-72 lg:w-80 flex-shrink-0 ${idx > 0 ? "-mt-12 md:mt-0" : ""}`}
-                                            style={{ transform: `rotate(${item.rotation})`, zIndex: idx }}
+                                                setTimeout(() => {
+                                                    handleNextMemory();
+                                                    setIsGiftOpening(false);
+                                                }, 1200);
+                                            }}
+                                            className="relative flex flex-col items-center justify-center cursor-pointer group"
+                                            animate={
+                                                isGiftOpening
+                                                    ? { scale: [1, 1.2, 0], rotate: [0, -10, 10, -10, 0] }
+                                                    : { scale: 1, rotate: 0 }
+                                            }
+                                            transition={
+                                                isGiftOpening ? { duration: 0.8, ease: "easeInOut" } : { duration: 0 }
+                                            }
                                         >
-                                            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
-                                            <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
-                                                {item.type === "video" ? (
-                                                    <video
-                                                        src={item.mediaPath}
-                                                        autoPlay
-                                                        loop
-                                                        muted
-                                                        playsInline
-                                                        className="w-full h-full object-cover animate-in fade-in duration-500"
-                                                        style={{ backgroundColor: "#FFB7B2" }}
-                                                    />
-                                                ) : (
-                                                    <img
-                                                        src={item.mediaPath}
-                                                        alt="Memory"
-                                                        className="w-full h-full object-cover animate-in fade-in duration-500"
-                                                        style={{ backgroundColor: "#FFB7B2" }}
-                                                    />
-                                                )}
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                /* --- THE STANDARD SINGLE POLAROID --- */
-                                <div
-                                    ref={polaroidRef}
-                                    onClick={() => {
-                                        // NEW LOGIC: Open viewer for id 3, otherwise proceed normally
-                                        if (currentMemory.id === 3) {
-                                            setIsViewerOpen(true);
-                                        } else {
-                                            handleNextMemory();
-                                        }
-                                    }}
-                                    className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 mb-6 cursor-pointer group select-none mt-8 md:mt-12"
-                                    style={{ transform: `rotate(${currentMemory.rotation})` }}
-                                >
-                                    {/* --- THE BACKGROUND DRAWINGS --- */}
-                                    {currentMemory.decorativeImages?.map(img => (
-                                        <img
-                                            key={img.id}
-                                            src={img.mediaPath}
-                                            alt="Decorative Background"
-                                            className={`absolute w-32 md:w-48 z-[-1] pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
-                                                img.position === "bottom-right"
-                                                    ? "-bottom-16 -right-20 md:-bottom-24 md:-right-32"
-                                                    : "-bottom-16 -left-20 md:-bottom-24 md:-left-32"
-                                            }`}
-                                            style={{ transform: `rotate(${img.rotation})` }}
-                                        />
-                                    ))}
+                                            <span className="text-[120px] md:text-[160px] drop-shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                                🎁
+                                            </span>
 
-                                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
-
-                                    <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
-                                        {currentMemory.type === "video" ? (
-                                            <video
-                                                key={currentMemory.id}
-                                                src={currentMemory.mediaPath}
-                                                autoPlay
-                                                loop
-                                                muted
-                                                playsInline
-                                                className="w-full h-full object-cover animate-in fade-in duration-500"
-                                                style={{ backgroundColor: "#FFB7B2" }}
-                                            />
-                                        ) : (
-                                            <img
-                                                key={currentMemory.id}
-                                                src={currentMemory.mediaPath}
-                                                alt="Memory"
-                                                className="w-full h-full object-cover animate-in fade-in duration-500"
-                                                style={{ backgroundColor: "#FFB7B2" }}
-                                            />
-                                        )}
-
-                                        {!isLastMemory && (
-                                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                                                <span
-                                                    className="text-white opacity-0 group-hover:opacity-100 font-medium tracking-widest uppercase transition-opacity duration-300"
+                                            {!isGiftOpening && (
+                                                <div
+                                                    className="mt-6 bg-white/90 backdrop-blur-md px-6 py-2 rounded-full shadow-lg border border-white/50 text-[#2D2323] text-sm uppercase tracking-widest font-bold animate-pulse"
                                                     style={{ fontFamily: "var(--font-quicksand)" }}
                                                 >
-                                                    {/* Change text based on ID 3 logic */}
-                                                    {currentMemory.id === 3 ? "View" : ""}
-                                                </span>
-                                            </div>
-                                        )}
+                                                    Tap to Open
+                                                </div>
+                                            )}
+                                        </motion.div>
                                     </div>
-                                </div>
-                            )}
+                                ) : currentMemory.type === "multi" ? (
+                                    /* --- THE MULTI CLICKABLE POLAROID --- */
+                                    <div
+                                        ref={polaroidRef}
+                                        onClick={handleNextMemory}
+                                        // FIX 3: Removed mt/mb margin classes so it centers perfectly in our new dedicated wrapper
+                                        className="relative z-10 flex flex-col md:flex-row items-center justify-center md:flex-wrap lg:flex-nowrap md:gap-6 lg:gap-10 cursor-pointer group select-none w-full max-w-7xl"
+                                    >
+                                        {currentMemory.items?.map((item, idx) => (
+                                            <div
+                                                key={item.id}
+                                                className={`relative bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 w-64 md:w-72 lg:w-80 flex-shrink-0 ${idx > 0 ? "-mt-12 md:mt-0" : ""}`}
+                                                style={{ transform: `rotate(${item.rotation})`, zIndex: idx }}
+                                            >
+                                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
+                                                <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
+                                                    {item.type === "video" ? (
+                                                        <video
+                                                            src={item.mediaPath}
+                                                            autoPlay
+                                                            loop
+                                                            muted
+                                                            playsInline
+                                                            className="w-full h-full object-cover animate-in fade-in duration-500"
+                                                            style={{ backgroundColor: "#FFB7B2" }}
+                                                        />
+                                                    ) : (
+                                                        <img
+                                                            src={item.mediaPath}
+                                                            alt="Memory"
+                                                            className="w-full h-full object-cover animate-in fade-in duration-500"
+                                                            style={{ backgroundColor: "#FFB7B2" }}
+                                                        />
+                                                    )}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    /* --- THE STANDARD SINGLE POLAROID --- */
+                                    <div
+                                        ref={polaroidRef}
+                                        onClick={() => {
+                                            if (currentMemory.id === 3) {
+                                                setIsViewerOpen(true);
+                                            } else {
+                                                handleNextMemory();
+                                            }
+                                        }}
+                                        // FIX 4: Removed mt/mb margin classes so it centers perfectly in our new dedicated wrapper
+                                        className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 cursor-pointer group select-none"
+                                        style={{ transform: `rotate(${currentMemory.rotation})` }}
+                                    >
+                                        {/* --- THE BACKGROUND DRAWINGS --- */}
+                                        {currentMemory.decorativeImages?.map(img => (
+                                            <img
+                                                key={img.id}
+                                                src={img.mediaPath}
+                                                alt="Decorative Background"
+                                                className={`absolute w-32 md:w-48 z-[-1] pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
+                                                    img.position === "bottom-right"
+                                                        ? "-bottom-16 -right-20 md:-bottom-24 md:-right-32"
+                                                        : "-bottom-16 -left-20 md:-bottom-24 md:-left-32"
+                                                }`}
+                                                style={{ transform: `rotate(${img.rotation})` }}
+                                            />
+                                        ))}
 
+                                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
+
+                                        <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
+                                            {currentMemory.type === "video" ? (
+                                                <video
+                                                    key={currentMemory.id}
+                                                    src={currentMemory.mediaPath}
+                                                    autoPlay
+                                                    loop
+                                                    muted
+                                                    playsInline
+                                                    className="w-full h-full object-cover animate-in fade-in duration-500"
+                                                    style={{ backgroundColor: "#FFB7B2" }}
+                                                />
+                                            ) : (
+                                                <img
+                                                    key={currentMemory.id}
+                                                    src={currentMemory.mediaPath}
+                                                    alt="Memory"
+                                                    className="w-full h-full object-cover animate-in fade-in duration-500"
+                                                    style={{ backgroundColor: "#FFB7B2" }}
+                                                />
+                                            )}
+
+                                            {!isLastMemory && (
+                                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                                                    <span
+                                                        className="text-white opacity-0 group-hover:opacity-100 font-medium tracking-widest uppercase transition-opacity duration-300"
+                                                        style={{ fontFamily: "var(--font-quicksand)" }}
+                                                    >
+                                                        {currentMemory.id === 3 ? "View" : ""}
+                                                    </span>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>{" "}
+                            {/* <-- END OF NEW DEDICATED SCRAPBOOK WRAPPER */}
                             {/* Title and Caption Text Block */}
-                            <div className="min-h-[140px] flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8">
+                            <div className="flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8 mb-6">
                                 <AnimatePresence mode="wait">
                                     <motion.div
                                         key={`text-block-${currentMemory.id}`}
@@ -559,37 +574,43 @@ export default function Home() {
                                         <AnimatedTypewriter
                                             text={currentMemory.caption}
                                             delay={0.3}
-                                            className="text-[#2D2323]/70 text-[11px] md:text-sm tracking-[0.2em] uppercase mt-2 h-6"
+                                            className="text-[#2D2323] text-[11px] md:text-sm tracking-[0.2em] uppercase mt-2 leading-relaxed"
                                             style={{ fontFamily: "var(--font-quicksand)" }}
                                         />
                                     </motion.div>
                                 </AnimatePresence>
 
-                                {/* NEW: Dedicated Next Button for ID 3 */}
+                                {/* Dedicated Next Button for ID 3 */}
                                 {currentMemory.id === 3 && (
                                     <motion.button
+                                        // FIX: Added a key so the animation resets, and used our dynamic delay
+                                        key={`next-btn-${currentMemory.id}`}
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: 0.5, duration: 0.5 }}
+                                        transition={{ delay: buttonAppearanceDelay, duration: 0.5 }}
                                         onClick={handleNextMemory}
                                         className="mt-6 bg-[#2D2323] text-white px-6 py-2.5 rounded-full text-[10px] md:text-xs tracking-[0.2em] uppercase shadow-lg hover:bg-[#2D2323]/80 hover:-translate-y-1 transition-all z-40 pointer-events-auto relative"
                                         style={{ fontFamily: "var(--font-quicksand)" }}
                                     >
-                                        Next ➔
+                                        Next➔
                                     </motion.button>
                                 )}
                             </div>
-
                             {/* Previous Button */}
-                            <div className="h-10 mt-2 relative z-20 flex items-center justify-center">
+                            <div className="min-h-[40px] mt-4 relative z-20 flex items-center justify-center pb-8">
                                 {memoryIndex > 0 && (
-                                    <button
+                                    <motion.button
+                                        // FIX: Converted to motion.button to sync the delay with the Next button
+                                        key={`prev-btn-${currentMemory.id}`}
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{ delay: buttonAppearanceDelay, duration: 0.5 }}
                                         onClick={handlePrevMemory}
-                                        className="text-xs uppercase tracking-widest text-[#2D2323]/50 hover:text-[#2D2323] transition-colors px-4 py-2 flex items-center gap-2 animate-in fade-in"
+                                        className="text-xs uppercase tracking-widest text-[#2D2323]/50 hover:text-[#2D2323] transition-colors px-4 py-2 flex items-center gap-2"
                                         style={{ fontFamily: "var(--font-quicksand)" }}
                                     >
                                         <span>←</span> Previous
-                                    </button>
+                                    </motion.button>
                                 )}
                             </div>
                         </div>

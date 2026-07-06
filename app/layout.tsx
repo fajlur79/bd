@@ -16,7 +16,7 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-    title: "Make a Wish...",
+    title: "It's your birthday...",
     description: "A special surprise.",
 };
 
