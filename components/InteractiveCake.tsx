@@ -141,6 +141,14 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
 
             {/* UNIFORM HOLD BUTTON & TEXT SECTION */}
             <div className="flex flex-col items-center justify-center gap-3 mt-2">
+                {/* TEXT UNDERNEATH THE BUTTON */}
+                <span
+                    className="font-bold tracking-widest uppercase text-xs text-[#2D2323]/60 transition-colors duration-300"
+                    style={{ fontFamily: "var(--font-quicksand)" }}
+                >
+                    {displayAge === 0 ? "Hold to Cut" : displayAge >= targetAge ? "Perfect!" : "Keep Holding..."}
+                </span>
+
                 <button
                     onPointerDown={handlePointerDown}
                     onPointerUp={handlePointerUp}
@@ -163,14 +171,6 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                         🔪
                     </span>
                 </button>
-
-                {/* TEXT UNDERNEATH THE BUTTON */}
-                <span
-                    className="font-bold tracking-widest uppercase text-xs text-[#2D2323]/60 transition-colors duration-300"
-                    style={{ fontFamily: "var(--font-quicksand)" }}
-                >
-                    {displayAge === 0 ? "Hold to Cut" : displayAge >= targetAge ? "Perfect!" : "Keep Cutting..."}
-                </span>
             </div>
         </div>
     );

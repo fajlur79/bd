@@ -47,7 +47,7 @@ const memories: Memory[] = [
         id: "2-a",
         type: "image",
         mediaPath: "/assets/sticker5.gif",
-        title: "yaayyy........",
+        title: "yayyy........",
         caption: "",
         bgColor: "#FFF3E0",
         rotation: "2deg",
@@ -100,16 +100,15 @@ const memories: Memory[] = [
             },
         ],
         title: "Happy Birthday!!!",
-        caption:
-            "Vey very Happy Birthday to my dearest bestfriend....\nMay Allah give you prosperity, Good health and most importantly metal peace 🕊️ 🕊️.",
+        caption: "Very very Happy Birthday to my dearest bestfriend....\nHope you have a great day",
         // bgColor: "#FFF0F2",
         bgColor: "#FCE4EC",
         rotation: "-3deg",
         stickers: [
             { id: "sticker1", top: "12%", left: "6%", rotate: "-12deg", emoji: "✨" },
             { id: "sticker2", top: "15%", right: "8%", rotate: "15deg", emoji: "🎉" },
-            { id: "sticker3", top: "61%", left: "8%", rotate: "-18deg", emoji: "🌸" },
-            { id: "sticker4", top: "64%", right: "6%", rotate: "22deg", emoji: "💌" },
+            { id: "sticker3", top: "65%", left: "8%", rotate: "-18deg", emoji: "🌸" },
+            { id: "sticker4", top: "70%", right: "6%", rotate: "22deg", emoji: "💌" },
         ],
         items: [],
     },
@@ -137,7 +136,7 @@ const memories: Memory[] = [
         mediaPath: "/assets/images/photo_2026-07-06_16-17-15.jpg",
         title: "Here's a little gift 🎁",
         caption:
-            "I know It's incomplete and not much of  a gift.\nBut I couldn't draw your face 🥲😭 and amar gal khawar kono icche nei tai etai gift 😁.\nToke kichu dile to abar tor mood kharab hoye jai.R mniteo tor chehara draw korle puro photo tai kharap hoye jeto 😂😂😜🤪.",
+            "I know it's not much of  a gift but amar gal khawar kono icche nei.\nToke kichu dile to abar tor mood kharab hoye jai.\ntai etai gift 😁\nYeah it's incomplete but I couldn't draw your face 🥲😭 R mniteo tor chehara draw korle puro photo tai kharap hoye jeto 😂😂😜🤪.",
         bgColor: "#fce3f3",
         rotation: "-2deg",
         stickers: [
@@ -156,7 +155,7 @@ const memories: Memory[] = [
         mediaPath: "/assets/images/photo_2026-07-04_16-46-07.jpg",
         title: "🥴🥴🥱",
         caption:
-            "Onek holo R ki dekhbi 😮‍💨. Ta ta 👋👋👋\nI could be more creative but time pachillam na 😵‍💫😵‍💫 \n& Toke bestfriend bola te jodi offend hoye thakis to Sorry!!! And also sorry for my bad communication skills 😭. I don't know what to call you anymore so I addressed you what I used to do , please don't mind.\nBut to me you are always very special.\nEnjoy your day 😸😸.\nBye !!!",
+            "Onek holo R ki dekhbi 😮‍💨. Ta ta 👋👋👋\nI could be more creative but time e pachillam na 😵‍💫😵‍💫 \n& Toke bestfriend bola te jodi offend hoye thakis to Sorry!!. I don't know what to call you anymore so I addressed you how I always do , please don't be mad. And also sorry for my bad communication skills 😭\nBut to me you are always very special.\nEnjoy your day 😸😸",
         bgColor: "#E3F2FD",
         rotation: "3deg",
         stickers: [
@@ -169,7 +168,6 @@ const memories: Memory[] = [
     },
 ];
 
-// --- Custom Text Animations ---
 // --- Custom Text Animations ---
 const AnimatedTypewriter = ({
     text,
@@ -366,7 +364,7 @@ export default function Home() {
                                     className="text-center"
                                 >
                                     <AnimatedTypewriter
-                                        text="Happy Birthday!! 🎉 🎉🥳🥳"
+                                        text="Happy Birthday!! 🎉 🎉🥳"
                                         className="font-dancing text-[5rem] md:text-[8rem] text-[#2D2323] drop-shadow-xl"
                                         style={{ fontFamily: "var(--font-dancing)", lineHeight: "1.2" }}
                                     />
@@ -395,7 +393,9 @@ export default function Home() {
                                 ? "Tap Gift to Open"
                                 : currentMemory.id === 3
                                   ? "Tap Photo to View"
-                                  : "Tap Photo for Next"}
+                                  : currentMemory.id === 4
+                                    ? "Last but not least"
+                                    : "Tap Photo for Next"}
                         </span>
                     </motion.div>
 
