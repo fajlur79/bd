@@ -214,14 +214,42 @@ export default function Home() {
     const [memoryIndex, setMemoryIndex] = useState(0);
     const [showBirthdayText, setShowBirthdayText] = useState(false);
     const [isGiftOpening, setIsGiftOpening] = useState(false);
-
-    // NEW: State for the Photo Viewer
     const [isViewerOpen, setIsViewerOpen] = useState(false);
 
     const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
-    // 0.3s (initial delay) + (0.04s per character) + 0.2s (a tiny breathing room at the end)
     const buttonAppearanceDelay = 0.3 + (currentMemory.caption?.length || 0) * 0.04 + 0.2;
+
+    // --- NEW: BACKGROUND PRELOADER ---
+    useEffect(() => {
+        const preloadAllAssets = () => {
+            const assetsToLoad = new Set<string>();
+
+            // 1. Gather every single media path from the memories array
+            memories.forEach(memory => {
+                if (memory.mediaPath) assetsToLoad.add(memory.mediaPath);
+                memory.decorativeImages?.forEach(img => assetsToLoad.add(img.mediaPath));
+                memory.items?.forEach(item => assetsToLoad.add(item.mediaPath));
+            });
+
+            // 2. Force the browser to fetch and cache them
+            assetsToLoad.forEach(src => {
+                if (src.endsWith(".mp4")) {
+                    // Preload video files
+                    const video = document.createElement("video");
+                    video.preload = "auto";
+                    video.src = src;
+                } else {
+                    // Preload images and gifs
+                    const img = new Image();
+                    img.src = src;
+                }
+            });
+        };
+
+        // Fire the preloader immediately when the landing page loads
+        preloadAllAssets();
+    }, []);
 
     useEffect(() => {
         if (currentPhase === 2) {
