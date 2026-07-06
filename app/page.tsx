@@ -16,22 +16,20 @@ const memories = [
         mediaPath: "",
         title: "Memory Lane",
         caption: "So many good times.",
-        bgColor: "#FCE4EC",
+        bgColor: /*{"#FCE4EC"}*/ "#FFF3E0",
         rotation: "0deg",
         items: [
             { id: "2-a", type: "video", mediaPath: "/assets/video_2026-07-01_20-51-02.mp4", rotation: "2deg" },
             {
                 id: "2-b",
                 type: "image",
-                mediaPath:
-                    "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=800&auto=format&fit=crop",
+                mediaPath: "/assets/sticker5.gif",
                 rotation: "-3deg",
             },
             {
                 id: "2-c",
-                type: "image",
-                mediaPath:
-                    "https://images.unsplash.com/photo-1533174000220-db6fce47072c?q=80&w=800&auto=format&fit=crop",
+                type: "video",
+                mediaPath: "/assets/video_2026-07-01_20-51-37.mp4",
                 rotation: "1deg",
             },
         ],
@@ -46,7 +44,7 @@ const memories = [
     {
         id: 1,
         type: "image",
-        mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
+        mediaPath: "/assets/images/photo_2026-07-06_16-17-34.jpg",
         decorativeImages: [
             {
                 id: "dec-right",
@@ -61,9 +59,10 @@ const memories = [
                 rotation: "-25deg",
             },
         ],
-        title: "Chapter 23",
+        title: "Happy Birthday!!!",
         caption: "Welcome to your new beginning.",
         bgColor: "#FFF0F2",
+        // bgColor: "#FCE4EC",
         rotation: "-3deg",
         stickers: [
             { id: "sticker1", top: "12%", left: "6%", rotate: "-12deg", emoji: "✨" },
@@ -92,10 +91,11 @@ const memories = [
     {
         id: 3,
         type: "image",
-        mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
+        mediaPath: "/assets/images/photo_2026-07-06_16-17-15.jpg",
         title: "Coffee Runs",
         caption: "Fueling our endless conversations.",
-        bgColor: "#F8BBD0",
+        // bgColor: "#F8BBD0",
+        bgColor: "#F3E5F5",
         rotation: "-2deg",
         stickers: [
             { id: "sticker9", top: "14%", left: "8%", rotate: "-25deg", emoji: "☕" },
@@ -109,10 +109,11 @@ const memories = [
     {
         id: 4,
         type: "image",
-        mediaPath: "https://images.unsplash.com/photo-1518991669955-9c7e78ec80ca?q=80&w=800&auto=format&fit=crop",
+        mediaPath: "/assets/images/photo_2026-07-04_16-46-07.jpg",
         title: "To Many More",
         caption: "Cheers to everything ahead of us.",
-        bgColor: "#F48FB1",
+        // bgColor: "#F48FB1",
+        bgColor: "#E3F2FD",
         rotation: "3deg",
         stickers: [
             { id: "sticker13", top: "12%", left: "6%", rotate: "15deg", emoji: "🥂" },

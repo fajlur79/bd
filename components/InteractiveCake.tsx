@@ -127,7 +127,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                         style={{ fontFamily: "var(--font-dancing)" }}
                     >
                         <span className="text-3xl font-bold tracking-wider">{displayAge}</span>
-                        <span className="text-lg opacity-60">/ 100</span>
+                        {/* <span className="text-lg opacity-60">/ 100</span> */}
                     </div>
                 </div>
 
