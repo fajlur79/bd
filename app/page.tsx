@@ -7,40 +7,80 @@ import { useEffect, useRef, useState } from "react";
 import FloatingBalloons from "../components/FloatingBalloons";
 import InteractiveCake from "../components/InteractiveCake";
 
+// --- The Memory Data Types ---
+type MemoryItem = {
+    id: string | number;
+    type: "video" | "image";
+    mediaPath: string;
+    rotation?: string;
+};
+
+type Memory = {
+    id: string | number;
+    type: "image" | "video" | "multi" | "giftbox";
+    mediaPath: string;
+    title: string;
+    caption: string;
+    bgColor: string;
+    rotation?: string;
+    decorativeImages?: {
+        id: string;
+        mediaPath: string;
+        position: "bottom-right" | "bottom-left";
+        rotation: string;
+    }[];
+    stickers: {
+        id: string;
+        top: string;
+        left?: string;
+        right?: string;
+        rotate: string;
+        emoji: string;
+    }[];
+    items?: MemoryItem[]; // This fixes the 'never' error!
+};
+
 // --- The Memory Data ---
-const memories = [
-    // 1. MEMORY LANE IS NOW FIRST (Moved from index 1 to index 0)
+const memories: Memory[] = [
+    // --- SPLIT MEMORY LANE (2-a, 2-b, 2-c) ---
     {
-        id: 2,
-        type: "multi",
-        mediaPath: "",
+        id: "2-a",
+        type: "image",
+        mediaPath: "/assets/sticker5.gif",
         title: "Memory Lane",
         caption: "So many good times.",
-        bgColor: /*{"#FCE4EC"}*/ "#FFF3E0",
-        rotation: "0deg",
-        items: [
-            { id: "2-a", type: "video", mediaPath: "/assets/video_2026-07-01_20-51-02.mp4", rotation: "2deg" },
-            {
-                id: "2-b",
-                type: "image",
-                mediaPath: "/assets/sticker5.gif",
-                rotation: "-3deg",
-            },
-            {
-                id: "2-c",
-                type: "video",
-                mediaPath: "/assets/video_2026-07-01_20-51-37.mp4",
-                rotation: "1deg",
-            },
-        ],
+        bgColor: "#FFF3E0",
+        rotation: "2deg",
         stickers: [
             { id: "sticker5", top: "8%", left: "8%", rotate: "10deg", emoji: "🎬" },
             { id: "sticker6", top: "12%", right: "10%", rotate: "-20deg", emoji: "💫" },
-            { id: "sticker7", top: "88%", left: "6%", rotate: "14deg", emoji: "🍿" },
-            { id: "sticker8", top: "82%", right: "8%", rotate: "-15deg", emoji: "⭐" },
         ],
+        items: [],
     },
-    // 2. CHAPTER 23 IS NOW SECOND (Moved from index 0 to index 1)
+    {
+        id: "2-b",
+        type: "video",
+        mediaPath: "/assets/video_2026-07-01_20-51-02.mp4",
+        title: "Memory Lane",
+        caption: "So many good times.",
+        bgColor: "#FFF3E0",
+        rotation: "-3deg",
+        stickers: [{ id: "sticker7", top: "88%", left: "6%", rotate: "14deg", emoji: "🍿" }],
+        items: [],
+    },
+    {
+        id: "2-c",
+        type: "video",
+        mediaPath: "/assets/video_2026-07-01_20-51-37.mp4",
+        title: "Memory Lane",
+        caption: "So many good times.",
+        bgColor: "#FFF3E0",
+        rotation: "1deg",
+        stickers: [{ id: "sticker8", top: "82%", right: "8%", rotate: "-15deg", emoji: "⭐" }],
+        items: [],
+    },
+
+    // --- HAPPY BIRTHDAY ---
     {
         id: 1,
         type: "image",
@@ -61,8 +101,8 @@ const memories = [
         ],
         title: "Happy Birthday!!!",
         caption: "Welcome to your new beginning.",
-        bgColor: "#FFF0F2",
-        // bgColor: "#FCE4EC",
+        // bgColor: "#FFF0F2",
+        bgColor: "#FCE4EC",
         rotation: "-3deg",
         stickers: [
             { id: "sticker1", top: "12%", left: "6%", rotate: "-12deg", emoji: "✨" },
@@ -72,7 +112,8 @@ const memories = [
         ],
         items: [],
     },
-    // 3. THE GIFT BOX
+
+    // --- THE GIFT BOX ---
     {
         id: "gift-box",
         type: "giftbox",
@@ -87,14 +128,14 @@ const memories = [
         ],
         items: [],
     },
-    // 4. COFFEE RUNS
+
+    // --- COFFEE RUNS ---
     {
         id: 3,
         type: "image",
         mediaPath: "/assets/images/photo_2026-07-06_16-17-15.jpg",
         title: "Coffee Runs",
         caption: "Fueling our endless conversations.",
-        // bgColor: "#F8BBD0",
         bgColor: "#F3E5F5",
         rotation: "-2deg",
         stickers: [
@@ -105,14 +146,14 @@ const memories = [
         ],
         items: [],
     },
-    // 5. TO MANY MORE
+
+    // --- TO MANY MORE ---
     {
         id: 4,
         type: "image",
         mediaPath: "/assets/images/photo_2026-07-04_16-46-07.jpg",
         title: "To Many More",
         caption: "Cheers to everything ahead of us.",
-        // bgColor: "#F48FB1",
         bgColor: "#E3F2FD",
         rotation: "3deg",
         stickers: [
@@ -164,6 +205,9 @@ export default function Home() {
     const [memoryIndex, setMemoryIndex] = useState(0);
     const [showBirthdayText, setShowBirthdayText] = useState(false);
     const [isGiftOpening, setIsGiftOpening] = useState(false);
+
+    // NEW: State for the Photo Viewer
+    const [isViewerOpen, setIsViewerOpen] = useState(false);
 
     const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
@@ -283,7 +327,7 @@ export default function Home() {
                                     className="text-center"
                                 >
                                     <AnimatedTypewriter
-                                        text="Happy Birthday!"
+                                        text="Happy Birthday!! 🎉 🎉🥳🥳"
                                         className="font-dancing text-[5rem] md:text-[8rem] text-[#2D2323] drop-shadow-xl"
                                         style={{ fontFamily: "var(--font-dancing)", lineHeight: "1.2" }}
                                     />
@@ -308,7 +352,11 @@ export default function Home() {
                             className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/60 text-[#2D2323]/80 text-[10px] md:text-xs tracking-[0.2em] uppercase font-bold animate-pulse"
                             style={{ fontFamily: "var(--font-quicksand)" }}
                         >
-                            {currentMemory.type === "giftbox" ? "Tap Gift to Open" : "Tap Photo for Next"}
+                            {currentMemory.type === "giftbox"
+                                ? "Tap Gift to Open"
+                                : currentMemory.id === 3
+                                  ? "Tap Photo to View"
+                                  : "Tap Photo for Next"}
                         </span>
                     </motion.div>
 
@@ -386,7 +434,7 @@ export default function Home() {
                                     </motion.div>
                                 </div>
                             ) : currentMemory.type === "multi" ? (
-                                /* --- THE MULTI CLICKABLE POLAROID --- */
+                                /* --- THE MULTI CLICKABLE POLAROID (Preserved just in case) --- */
                                 <div
                                     ref={polaroidRef}
                                     onClick={handleNextMemory}
@@ -418,16 +466,6 @@ export default function Home() {
                                                         style={{ backgroundColor: "#FFB7B2" }}
                                                     />
                                                 )}
-                                                {!isLastMemory && (
-                                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                                                        <span
-                                                            className="text-white opacity-0 group-hover:opacity-100 font-medium tracking-widest uppercase transition-opacity duration-300"
-                                                            style={{ fontFamily: "var(--font-quicksand)" }}
-                                                        >
-                                                            Next
-                                                        </span>
-                                                    </div>
-                                                )}
                                             </div>
                                         </div>
                                     ))}
@@ -436,7 +474,14 @@ export default function Home() {
                                 /* --- THE STANDARD SINGLE POLAROID --- */
                                 <div
                                     ref={polaroidRef}
-                                    onClick={handleNextMemory}
+                                    onClick={() => {
+                                        // NEW LOGIC: Open viewer for id 3, otherwise proceed normally
+                                        if (currentMemory.id === 3) {
+                                            setIsViewerOpen(true);
+                                        } else {
+                                            handleNextMemory();
+                                        }
+                                    }}
                                     className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 mb-6 cursor-pointer group select-none mt-8 md:mt-12"
                                     style={{ transform: `rotate(${currentMemory.rotation})` }}
                                 >
@@ -485,7 +530,8 @@ export default function Home() {
                                                     className="text-white opacity-0 group-hover:opacity-100 font-medium tracking-widest uppercase transition-opacity duration-300"
                                                     style={{ fontFamily: "var(--font-quicksand)" }}
                                                 >
-                                                    Next
+                                                    {/* Change text based on ID 3 logic */}
+                                                    {currentMemory.id === 3 ? "View" : ""}
                                                 </span>
                                             </div>
                                         )}
@@ -494,7 +540,7 @@ export default function Home() {
                             )}
 
                             {/* Title and Caption Text Block */}
-                            <div className="h-24 flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8">
+                            <div className="min-h-[140px] flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8">
                                 <AnimatePresence mode="wait">
                                     <motion.div
                                         key={`text-block-${currentMemory.id}`}
@@ -518,10 +564,24 @@ export default function Home() {
                                         />
                                     </motion.div>
                                 </AnimatePresence>
+
+                                {/* NEW: Dedicated Next Button for ID 3 */}
+                                {currentMemory.id === 3 && (
+                                    <motion.button
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: 0.5, duration: 0.5 }}
+                                        onClick={handleNextMemory}
+                                        className="mt-6 bg-[#2D2323] text-white px-6 py-2.5 rounded-full text-[10px] md:text-xs tracking-[0.2em] uppercase shadow-lg hover:bg-[#2D2323]/80 hover:-translate-y-1 transition-all z-40 pointer-events-auto relative"
+                                        style={{ fontFamily: "var(--font-quicksand)" }}
+                                    >
+                                        Next ➔
+                                    </motion.button>
+                                )}
                             </div>
 
                             {/* Previous Button */}
-                            <div className="h-10 mt-6 relative z-20 flex items-center justify-center">
+                            <div className="h-10 mt-2 relative z-20 flex items-center justify-center">
                                 {memoryIndex > 0 && (
                                     <button
                                         onClick={handlePrevMemory}
@@ -536,11 +596,42 @@ export default function Home() {
                     </div>
 
                     {/* TOP FIXED OVERLAY: Balloons floating above everything else */}
-                    {memoryIndex === 1 && (
+                    {/* Fixed Logic: Triggering based on ID rather than array index */}
+                    {currentMemory.id === 1 && (
                         <div className="absolute inset-0 pointer-events-none z-50">
                             <FloatingBalloons />
                         </div>
                     )}
+
+                    {/* PHOTO VIEWER MODAL */}
+                    <AnimatePresence>
+                        {isViewerOpen && currentMemory.id === 3 && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm cursor-zoom-out"
+                                onClick={() => setIsViewerOpen(false)}
+                            >
+                                <button
+                                    className="absolute top-6 right-6 text-white/70 hover:text-white text-5xl p-2 z-50 transition-colors"
+                                    onClick={() => setIsViewerOpen(false)}
+                                >
+                                    &times;
+                                </button>
+                                <motion.img
+                                    initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                                    exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                                    transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                                    src={currentMemory.mediaPath}
+                                    alt="Enlarged view"
+                                    className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-[0_0_50px_rgba(0,0,0,0.5)] cursor-default"
+                                    onClick={e => e.stopPropagation()} // Stop click from closing modal when image is clicked
+                                />
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </>
             )}
         </main>
