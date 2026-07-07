@@ -37,7 +37,7 @@ type Memory = {
         rotate: string;
         emoji: string;
     }[];
-    items?: MemoryItem[]; // This fixes the 'never' error!
+    items?: MemoryItem[];
 };
 
 // --- The Memory Data ---
@@ -100,7 +100,7 @@ const memories: Memory[] = [
             },
         ],
         title: "Happy Birthday!!!",
-        caption: "Very very Happy Birthday to my dearest bestfriend....\nHope you have a great day",
+        caption: "Very very Happy Birthday to my dearest bestfriend....\nHope you have a great day!",
         // bgColor: "#FFF0F2",
         bgColor: "#FCE4EC",
         rotation: "-3deg",
@@ -136,7 +136,7 @@ const memories: Memory[] = [
         mediaPath: "/assets/images/photo_2026-07-06_16-17-15.jpg",
         title: "Here's a little gift 🎁",
         caption:
-            "I know it's not much of  a gift but amar gal khawar kono icche nei.\nToke kichu dile to abar tor mood kharab hoye jai.\ntai etai gift 😁\nYeah it's incomplete but I couldn't draw your face 🥲😭 R mniteo tor chehara draw korle puro photo tai kharap hoye jeto 😂😂😜🤪.",
+            "I know it's not much of  a gift but amar gal khawar kono icche nei.\nToke kichu dile to abar tor mood kharab hoye jai.\ntai etai gift 😁\nYeah it's incomplete but I couldn't draw your face 🥲😭 R mniteo tor chehara draw korle puro photo tai kharap hoye jeto 😂😂😜🤪.\nJust kidding😁😁😁... It was a joke.\nI hope you like this gift😇",
         bgColor: "#fce3f3",
         rotation: "-2deg",
         stickers: [
@@ -155,7 +155,7 @@ const memories: Memory[] = [
         mediaPath: "/assets/images/photo_2026-07-04_16-46-07.jpg",
         title: "🥴🥴🥱",
         caption:
-            "Onek holo R ki dekhbi 😮‍💨. Ta ta 👋👋👋\nI could be more creative but time e pachillam na 😵‍💫😵‍💫 \n& Toke bestfriend bola te jodi offend hoye thakis to Sorry!!. I don't know what to call you anymore so I addressed you how I always do , please don't be mad. And also sorry for my bad communication skills 😭\nBut to me you are always very special.\nEnjoy your day 😸😸",
+            "Onek holo R ki dekhbi 😮‍💨. Ta ta 👋👋👋\nI could be more creative but time e pachillam na 😵‍💫😵‍💫 \n& Toke bestfriend bola te jodi offend hoye thakis to Sorry!!. I don't know what to call you anymore so I addressed you how I always do , please don't be mad. And also sorry for my bad communication skills 😭\nBut to me you are always very special.\nso I tried to make your birthday a little special jodio ami jani na toke valo lagbe naki amar opor aro rege jabi.Anyways\nEnjoy your day 😸😸",
         bgColor: "#E3F2FD",
         rotation: "3deg",
         stickers: [
