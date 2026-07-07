@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import FloatingBalloons from "../components/FloatingBalloons";
 import InteractiveCake from "../components/InteractiveCake";
 
-// --- The Memory Data Types ---
 type MemoryItem = {
     id: string | number;
     type: "video" | "image";
@@ -40,9 +39,7 @@ type Memory = {
     items?: MemoryItem[];
 };
 
-// --- The Memory Data ---
 const memories: Memory[] = [
-    // --- SPLIT MEMORY LANE (2-a, 2-b, 2-c) ---
     {
         id: "2-a",
         type: "image",
@@ -79,8 +76,6 @@ const memories: Memory[] = [
         stickers: [{ id: "sticker8", top: "82%", right: "8%", rotate: "-15deg", emoji: "⭐" }],
         items: [],
     },
-
-    // --- HAPPY BIRTHDAY ---
     {
         id: 1,
         type: "image",
@@ -101,7 +96,6 @@ const memories: Memory[] = [
         ],
         title: "Happy Birthday!!!",
         caption: "Very very Happy Birthday to my dearest bestfriend....\nHope you have a great day!",
-        // bgColor: "#FFF0F2",
         bgColor: "#FCE4EC",
         rotation: "-3deg",
         stickers: [
@@ -112,14 +106,12 @@ const memories: Memory[] = [
         ],
         items: [],
     },
-
-    // --- THE GIFT BOX ---
     {
         id: "gift-box",
         type: "giftbox",
         mediaPath: "",
         title: "Your Birthday Gift",
-        caption: "Tap to open your surprise!",
+        caption: "",
         bgColor: "#E8F4F8",
         rotation: "0deg",
         stickers: [
@@ -128,8 +120,6 @@ const memories: Memory[] = [
         ],
         items: [],
     },
-
-    // --- COFFEE RUNS ---
     {
         id: 3,
         type: "image",
@@ -137,7 +127,7 @@ const memories: Memory[] = [
         title: "Here's a little gift 🎁",
         caption:
             "I know it's not much of  a gift but amar gal khawar kono icche nei.\nToke kichu dile to abar tor mood kharab hoye jai.\ntai etai gift 😁\nYeah it's incomplete but I couldn't draw your face 🥲😭 R mniteo tor chehara draw korle puro photo tai kharap hoye jeto 😂😂😜🤪.\nJust kidding😁😁😁... It was a joke.\nI hope you like this gift😇",
-        bgColor: "#fce3f3",
+        bgColor: "#efe5eb",
         rotation: "-2deg",
         stickers: [
             { id: "sticker9", top: "14%", left: "8%", rotate: "-25deg", emoji: "🌿" },
@@ -147,8 +137,6 @@ const memories: Memory[] = [
         ],
         items: [],
     },
-
-    // --- TO MANY MORE ---
     {
         id: 4,
         type: "image",
@@ -168,7 +156,6 @@ const memories: Memory[] = [
     },
 ];
 
-// --- Custom Text Animations ---
 const AnimatedTypewriter = ({
     text,
     delay = 0,
@@ -194,7 +181,6 @@ const AnimatedTypewriter = ({
             }}
         >
             {characters.map((char, index) =>
-                // NEW: If the character is a newline, render a line break
                 char === "\n" ? (
                     <br key={index} />
                 ) : (
@@ -213,39 +199,35 @@ export default function Home() {
     const [showBirthdayText, setShowBirthdayText] = useState(false);
     const [isGiftOpening, setIsGiftOpening] = useState(false);
     const [isViewerOpen, setIsViewerOpen] = useState(false);
+    const [isTransitioning, setIsTransitioning] = useState(false);
+    const [transitionText, setTransitionText] = useState("");
 
     const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
     const buttonAppearanceDelay = 0.3 + (currentMemory.caption?.length || 0) * 0.04 + 0.2;
 
-    // --- NEW: BACKGROUND PRELOADER ---
     useEffect(() => {
         const preloadAllAssets = () => {
             const assetsToLoad = new Set<string>();
 
-            // 1. Gather every single media path from the memories array
             memories.forEach(memory => {
                 if (memory.mediaPath) assetsToLoad.add(memory.mediaPath);
                 memory.decorativeImages?.forEach(img => assetsToLoad.add(img.mediaPath));
                 memory.items?.forEach(item => assetsToLoad.add(item.mediaPath));
             });
 
-            // 2. Force the browser to fetch and cache them
             assetsToLoad.forEach(src => {
                 if (src.endsWith(".mp4")) {
-                    // Preload video files
                     const video = document.createElement("video");
                     video.preload = "auto";
                     video.src = src;
                 } else {
-                    // Preload images and gifs
                     const img = new Image();
                     img.src = src;
                 }
             });
         };
 
-        // Fire the preloader immediately when the landing page loads
         preloadAllAssets();
     }, []);
 
@@ -296,6 +278,41 @@ export default function Home() {
     const handleBlowOut = () => setCurrentPhase(2);
 
     const handleNextMemory = () => {
+        if (isTransitioning) return;
+
+        if (memoryIndex < memories.length - 1) {
+            const nextIndex = memoryIndex + 1;
+            const nextMemory = memories[nextIndex];
+
+            if (nextMemory.id === 1) {
+                setIsTransitioning(true);
+                setTransitionText("Ready for the main event?");
+
+                setTimeout(() => setTransitionText("3..."), 1500);
+                setTimeout(() => setTransitionText("2..."), 2300);
+                setTimeout(() => setTransitionText("1..."), 3100);
+
+                setTimeout(() => {
+                    setMemoryIndex(nextIndex);
+                    document.getElementById("memory-scroll-container")?.scrollTo({ top: 0, behavior: "smooth" });
+
+                    confetti({
+                        particleCount: 150,
+                        spread: 100,
+                        origin: { y: 0.5 },
+                        colors: ["#FFB7B2", "#FFE194", "#FFF5F5", "#FFC0CB"],
+                        zIndex: 9999,
+                    });
+                }, 3900);
+
+                setTimeout(() => {
+                    setIsTransitioning(false);
+                }, 4400);
+
+                return;
+            }
+        }
+
         if (polaroidRef.current && currentMemory.type !== "giftbox") {
             anime({ targets: polaroidRef.current, scale: [0.95, 1], duration: 400, easing: "easeOutElastic(1, .8)" });
         }
@@ -331,7 +348,6 @@ export default function Home() {
                     currentPhase === 1 ? "#FFF0F2" : currentPhase === 3 ? currentMemory.bgColor : undefined,
             }}
         >
-            {/* PHASE 1 */}
             {currentPhase === 1 && (
                 <div
                     className="absolute inset-0 flex flex-col items-center justify-center z-10 transition-opacity duration-1000"
@@ -349,7 +365,6 @@ export default function Home() {
                 </div>
             )}
 
-            {/* PHASE 2 */}
             {currentPhase === 2 && (
                 <>
                     <div id="flash-overlay" className="absolute inset-0 bg-[#12121F] z-50 pointer-events-none" />
@@ -375,10 +390,49 @@ export default function Home() {
                 </>
             )}
 
-            {/* PHASE 3 */}
             {currentPhase === 3 && (
                 <>
-                    {/* NAVIGATION HINT (Fixed at top) */}
+                    <AnimatePresence>
+                        {isTransitioning && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{
+                                    opacity: 1,
+                                    backgroundColor: [
+                                        "rgba(255, 183, 178, 0.95)",
+                                        "rgba(238, 219, 171, 0.95)",
+                                        "rgba(252, 228, 236, 0.95)",
+                                        "rgba(238, 187, 183, 0.95)",
+                                    ],
+                                }}
+                                exit={{ opacity: 0 }}
+                                transition={{
+                                    opacity: { duration: 0.4 },
+                                    backgroundColor: { duration: 3, repeat: Infinity, ease: "linear" },
+                                }}
+                                className="fixed inset-0 z-[200] flex items-center justify-center backdrop-blur-xl"
+                            >
+                                <AnimatePresence mode="wait">
+                                    <motion.h2
+                                        key={transitionText}
+                                        initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
+                                        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                                        exit={{ opacity: 0, scale: 1.2, filter: "blur(10px)" }}
+                                        transition={{ duration: 0.5, ease: "easeOut" }}
+                                        className="text-[#2D2323] text-5xl md:text-7xl font-bold text-center px-4 tracking-widest drop-shadow-md"
+                                        style={{
+                                            fontFamily: transitionText.includes("Ready")
+                                                ? "var(--font-dancing)"
+                                                : "var(--font-quicksand)",
+                                        }}
+                                    >
+                                        {transitionText}
+                                    </motion.h2>
+                                </AnimatePresence>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -399,7 +453,6 @@ export default function Home() {
                         </span>
                     </motion.div>
 
-                    {/* FOREGROUND FIXED LAYER: Stickers sit ABOVE the scrapbook (z-30) */}
                     <div className="absolute inset-0 pointer-events-none z-30">
                         {currentMemory.stickers.map((sticker, i) => (
                             <motion.div
@@ -421,16 +474,12 @@ export default function Home() {
                         ))}
                     </div>
 
-                    {/* FOREGROUND SCROLL LAYER (z-10) */}
                     <div
                         id="memory-scroll-container"
                         className="absolute inset-0 overflow-y-auto overflow-x-hidden z-10 animate-in fade-in duration-1000 custom-scrollbar"
                     >
-                        {/* FIX 1: Changed `justify-center` to `justify-start pt-24 md:pt-32` to anchor content from the top of the screen */}
                         <div className="min-h-full w-full flex flex-col items-center justify-start pt-24 md:pt-32 pb-20 px-4 md:px-12">
-                            {/* FIX 2: A dedicated, fixed-height wrapper div just for the images to lock them in place */}
                             <div className="w-full flex items-center justify-center min-h-[450px] md:min-h-[550px]">
-                                {/* --- THE GIFT BOX RENDERER --- */}
                                 {currentMemory.type === "giftbox" ? (
                                     <div className="relative z-10 flex flex-col items-center justify-center w-full">
                                         <motion.div
@@ -476,11 +525,9 @@ export default function Home() {
                                         </motion.div>
                                     </div>
                                 ) : currentMemory.type === "multi" ? (
-                                    /* --- THE MULTI CLICKABLE POLAROID --- */
                                     <div
                                         ref={polaroidRef}
                                         onClick={handleNextMemory}
-                                        // FIX 3: Removed mt/mb margin classes so it centers perfectly in our new dedicated wrapper
                                         className="relative z-10 flex flex-col md:flex-row items-center justify-center md:flex-wrap lg:flex-nowrap md:gap-6 lg:gap-10 cursor-pointer group select-none w-full max-w-7xl"
                                     >
                                         {currentMemory.items?.map((item, idx) => (
@@ -514,7 +561,6 @@ export default function Home() {
                                         ))}
                                     </div>
                                 ) : (
-                                    /* --- THE STANDARD SINGLE POLAROID --- */
                                     <div
                                         ref={polaroidRef}
                                         onClick={() => {
@@ -524,11 +570,9 @@ export default function Home() {
                                                 handleNextMemory();
                                             }
                                         }}
-                                        // FIX 4: Removed mt/mb margin classes so it centers perfectly in our new dedicated wrapper
                                         className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 cursor-pointer group select-none"
                                         style={{ transform: `rotate(${currentMemory.rotation})` }}
                                     >
-                                        {/* --- THE BACKGROUND DRAWINGS --- */}
                                         {currentMemory.decorativeImages?.map(img => (
                                             <img
                                                 key={img.id}
@@ -580,9 +624,8 @@ export default function Home() {
                                         </div>
                                     </div>
                                 )}
-                            </div>{" "}
-                            {/* <-- END OF NEW DEDICATED SCRAPBOOK WRAPPER */}
-                            {/* Title and Caption Text Block */}
+                            </div>
+
                             <div className="flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8 mb-6">
                                 <AnimatePresence mode="wait">
                                     <motion.div
@@ -608,10 +651,8 @@ export default function Home() {
                                     </motion.div>
                                 </AnimatePresence>
 
-                                {/* Dedicated Next Button for ID 3 */}
                                 {currentMemory.id === 3 && (
                                     <motion.button
-                                        // FIX: Added a key so the animation resets, and used our dynamic delay
                                         key={`next-btn-${currentMemory.id}`}
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
@@ -624,11 +665,10 @@ export default function Home() {
                                     </motion.button>
                                 )}
                             </div>
-                            {/* Previous Button */}
+
                             <div className="min-h-[40px] mt-4 relative z-20 flex items-center justify-center pb-8">
                                 {memoryIndex > 0 && (
                                     <motion.button
-                                        // FIX: Converted to motion.button to sync the delay with the Next button
                                         key={`prev-btn-${currentMemory.id}`}
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
@@ -644,15 +684,12 @@ export default function Home() {
                         </div>
                     </div>
 
-                    {/* TOP FIXED OVERLAY: Balloons floating above everything else */}
-                    {/* Fixed Logic: Triggering based on ID rather than array index */}
                     {currentMemory.id === 1 && (
                         <div className="absolute inset-0 pointer-events-none z-50">
                             <FloatingBalloons />
                         </div>
                     )}
 
-                    {/* PHOTO VIEWER MODAL */}
                     <AnimatePresence>
                         {isViewerOpen && currentMemory.id === 3 && (
                             <motion.div
@@ -676,7 +713,7 @@ export default function Home() {
                                     src={currentMemory.mediaPath}
                                     alt="Enlarged view"
                                     className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-[0_0_50px_rgba(0,0,0,0.5)] cursor-default"
-                                    onClick={e => e.stopPropagation()} // Stop click from closing modal when image is clicked
+                                    onClick={e => e.stopPropagation()}
                                 />
                             </motion.div>
                         )}
