@@ -4,7 +4,7 @@ import anime from "animejs";
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import FloatingBalloons from "../components/FloatingBalloons";
 import InteractiveCake from "../components/InteractiveCake";
 
@@ -203,34 +203,35 @@ export default function Home() {
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [transitionText, setTransitionText] = useState("");
 
-    // Tracking Load State
-    const [isAssetLoaded, setIsAssetLoaded] = useState(false);
-    const [loadedMultiCount, setLoadedMultiCount] = useState(0);
+    // --- NEW: Global Assets Load Tracker ---
+    const [loadedAssets, setLoadedAssets] = useState<Record<string, boolean>>({});
+
+    const handleAssetLoad = (path: string) => {
+        setLoadedAssets(prev => {
+            if (prev[path]) return prev; // Avoid unnecessary re-renders
+            return { ...prev, [path]: true };
+        });
+    };
 
     const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
     const buttonAppearanceDelay = 0.3 + (currentMemory.caption?.length || 0) * 0.04 + 0.2;
 
-    // Monitor Memory Index to control loading states
-    useEffect(() => {
-        if (currentPhase !== 3) return;
+    // Evaluate instantly if the current memory's assets are successfully preloaded
+    const isAssetLoaded = useMemo(() => {
+        if (currentMemory.type === "giftbox") return true;
 
-        if (currentMemory.type === "giftbox") {
-            setIsAssetLoaded(true);
+        let mainReady = false;
+        if (currentMemory.type === "multi") {
+            mainReady = currentMemory.items?.every(item => loadedAssets[item.mediaPath]) ?? false;
         } else {
-            setIsAssetLoaded(false);
-            setLoadedMultiCount(0);
+            mainReady = !!loadedAssets[currentMemory.mediaPath];
         }
-    }, [memoryIndex, currentMemory.type, currentPhase]);
 
-    // Handle "Multi" type loading completion
-    useEffect(() => {
-        if (currentMemory.type === "multi" && currentMemory.items) {
-            if (loadedMultiCount >= currentMemory.items.length) {
-                setIsAssetLoaded(true);
-            }
-        }
-    }, [loadedMultiCount, currentMemory]);
+        const decsReady = currentMemory.decorativeImages?.every(dec => loadedAssets[dec.mediaPath]) ?? true;
+
+        return mainReady && decsReady;
+    }, [currentMemory, loadedAssets]);
 
     useEffect(() => {
         if (currentPhase === 2) {
@@ -279,7 +280,7 @@ export default function Home() {
     const handleBlowOut = () => setCurrentPhase(2);
 
     const handleNextMemory = () => {
-        if (isTransitioning || !isAssetLoaded) return;
+        if (isTransitioning || !isAssetLoaded) return; // Prevent navigation if assets haven't loaded yet
 
         if (memoryIndex < memories.length - 1) {
             const nextIndex = memoryIndex + 1;
@@ -306,7 +307,9 @@ export default function Home() {
                     });
                 }, 3900);
 
-                setTimeout(() => setIsTransitioning(false), 4400);
+                setTimeout(() => {
+                    setIsTransitioning(false);
+                }, 4400);
 
                 return;
             }
@@ -349,6 +352,79 @@ export default function Home() {
                     currentPhase === 1 ? "#FFF0F2" : currentPhase === 3 ? currentMemory.bgColor : undefined,
             }}
         >
+            {/* --- GLOBAL HIDDEN PRELOADER --- */}
+            {/* Starts downloading Next.js optimized images immediately on visit */}
+            <div className="absolute top-0 left-0 w-[1px] h-[1px] overflow-hidden opacity-0 pointer-events-none z-[-1]">
+                {memories.map(memory => (
+                    <React.Fragment key={`preload-mem-${memory.id}`}>
+                        {/* Main Image/Video */}
+                        {memory.type === "image" && memory.mediaPath && (
+                            <div className="relative w-full h-full">
+                                <Image
+                                    src={memory.mediaPath}
+                                    alt="preload"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                    priority
+                                    unoptimized={memory.mediaPath.endsWith(".gif")}
+                                    onLoad={() => handleAssetLoad(memory.mediaPath)}
+                                />
+                            </div>
+                        )}
+                        {memory.type === "video" && memory.mediaPath && (
+                            <video
+                                src={memory.mediaPath}
+                                preload="auto"
+                                muted
+                                playsInline
+                                onLoadedData={() => handleAssetLoad(memory.mediaPath)}
+                            />
+                        )}
+
+                        {/* Decorative Images */}
+                        {memory.decorativeImages?.map(dec => (
+                            <Image
+                                key={`preload-dec-${dec.id}`}
+                                src={dec.mediaPath}
+                                alt="preload"
+                                width={200}
+                                height={200}
+                                priority
+                                onLoad={() => handleAssetLoad(dec.mediaPath)}
+                            />
+                        ))}
+
+                        {/* Multi Items */}
+                        {memory.type === "multi" &&
+                            memory.items?.map(item => (
+                                <React.Fragment key={`preload-item-${item.id}`}>
+                                    {item.type === "image" ? (
+                                        <div className="relative w-full h-full">
+                                            <Image
+                                                src={item.mediaPath}
+                                                alt="preload"
+                                                fill
+                                                sizes="(max-width: 768px) 100vw, 50vw"
+                                                priority
+                                                unoptimized={item.mediaPath.endsWith(".gif")}
+                                                onLoad={() => handleAssetLoad(item.mediaPath)}
+                                            />
+                                        </div>
+                                    ) : (
+                                        <video
+                                            src={item.mediaPath}
+                                            preload="auto"
+                                            muted
+                                            playsInline
+                                            onLoadedData={() => handleAssetLoad(item.mediaPath)}
+                                        />
+                                    )}
+                                </React.Fragment>
+                            ))}
+                    </React.Fragment>
+                ))}
+            </div>
+
             {currentPhase === 1 && (
                 <div
                     className="absolute inset-0 flex flex-col items-center justify-center z-10 transition-opacity duration-1000"
@@ -572,7 +648,7 @@ export default function Home() {
                                                             loop
                                                             muted
                                                             playsInline
-                                                            onLoadedData={() => setLoadedMultiCount(prev => prev + 1)}
+                                                            onLoadedData={() => handleAssetLoad(item.mediaPath)}
                                                             className={`w-full h-full object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                             style={{ backgroundColor: "#FFB7B2" }}
                                                         />
@@ -583,7 +659,7 @@ export default function Home() {
                                                             fill
                                                             sizes="(max-width: 768px) 100vw, 50vw"
                                                             priority
-                                                            onLoad={() => setLoadedMultiCount(prev => prev + 1)}
+                                                            onLoad={() => handleAssetLoad(item.mediaPath)}
                                                             unoptimized={item.mediaPath.endsWith(".gif")}
                                                             className={`object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                         />
@@ -613,7 +689,8 @@ export default function Home() {
                                                 alt="Decorative Background"
                                                 width={200}
                                                 height={200}
-                                                className={`absolute w-32 md:w-48 z-[-1] pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
+                                                onLoad={() => handleAssetLoad(img.mediaPath)}
+                                                className={`absolute w-32 md:w-48 z-[-1] pointer-events-none transition-all duration-700 group-hover:scale-105 ${isAssetLoaded ? "opacity-100" : "opacity-0"} ${
                                                     img.position === "bottom-right"
                                                         ? "-bottom-16 -right-20 md:-bottom-24 md:-right-32"
                                                         : "-bottom-16 -left-20 md:-bottom-24 md:-left-32"
@@ -640,7 +717,7 @@ export default function Home() {
                                                     loop
                                                     muted
                                                     playsInline
-                                                    onLoadedData={() => setIsAssetLoaded(true)}
+                                                    onLoadedData={() => handleAssetLoad(currentMemory.mediaPath)}
                                                     className={`w-full h-full object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                     style={{ backgroundColor: "#FFB7B2" }}
                                                 />
@@ -652,7 +729,7 @@ export default function Home() {
                                                     fill
                                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                                     priority
-                                                    onLoad={() => setIsAssetLoaded(true)}
+                                                    onLoad={() => handleAssetLoad(currentMemory.mediaPath)}
                                                     unoptimized={currentMemory.mediaPath.endsWith(".gif")}
                                                     className={`object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                 />
