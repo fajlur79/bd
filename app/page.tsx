@@ -3,6 +3,7 @@
 import anime from "animejs";
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import FloatingBalloons from "../components/FloatingBalloons";
 import InteractiveCake from "../components/InteractiveCake";
@@ -202,34 +203,34 @@ export default function Home() {
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [transitionText, setTransitionText] = useState("");
 
+    // Tracking Load State
+    const [isAssetLoaded, setIsAssetLoaded] = useState(false);
+    const [loadedMultiCount, setLoadedMultiCount] = useState(0);
+
     const polaroidRef = useRef<HTMLDivElement>(null);
     const currentMemory = memories[memoryIndex];
     const buttonAppearanceDelay = 0.3 + (currentMemory.caption?.length || 0) * 0.04 + 0.2;
 
+    // Monitor Memory Index to control loading states
     useEffect(() => {
-        const preloadAllAssets = () => {
-            const assetsToLoad = new Set<string>();
+        if (currentPhase !== 3) return;
 
-            memories.forEach(memory => {
-                if (memory.mediaPath) assetsToLoad.add(memory.mediaPath);
-                memory.decorativeImages?.forEach(img => assetsToLoad.add(img.mediaPath));
-                memory.items?.forEach(item => assetsToLoad.add(item.mediaPath));
-            });
+        if (currentMemory.type === "giftbox") {
+            setIsAssetLoaded(true);
+        } else {
+            setIsAssetLoaded(false);
+            setLoadedMultiCount(0);
+        }
+    }, [memoryIndex, currentMemory.type, currentPhase]);
 
-            assetsToLoad.forEach(src => {
-                if (src.endsWith(".mp4")) {
-                    const video = document.createElement("video");
-                    video.preload = "auto";
-                    video.src = src;
-                } else {
-                    const img = new Image();
-                    img.src = src;
-                }
-            });
-        };
-
-        preloadAllAssets();
-    }, []);
+    // Handle "Multi" type loading completion
+    useEffect(() => {
+        if (currentMemory.type === "multi" && currentMemory.items) {
+            if (loadedMultiCount >= currentMemory.items.length) {
+                setIsAssetLoaded(true);
+            }
+        }
+    }, [loadedMultiCount, currentMemory]);
 
     useEffect(() => {
         if (currentPhase === 2) {
@@ -278,7 +279,7 @@ export default function Home() {
     const handleBlowOut = () => setCurrentPhase(2);
 
     const handleNextMemory = () => {
-        if (isTransitioning) return;
+        if (isTransitioning || !isAssetLoaded) return;
 
         if (memoryIndex < memories.length - 1) {
             const nextIndex = memoryIndex + 1;
@@ -305,9 +306,7 @@ export default function Home() {
                     });
                 }, 3900);
 
-                setTimeout(() => {
-                    setIsTransitioning(false);
-                }, 4400);
+                setTimeout(() => setIsTransitioning(false), 4400);
 
                 return;
             }
@@ -324,6 +323,8 @@ export default function Home() {
 
     const handlePrevMemory = (e: React.MouseEvent) => {
         e.stopPropagation();
+        if (!isAssetLoaded) return;
+
         if (memoryIndex > 0) {
             if (polaroidRef.current && currentMemory.type !== "giftbox") {
                 anime({
@@ -433,45 +434,64 @@ export default function Home() {
                         )}
                     </AnimatePresence>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.5, duration: 0.8, ease: "easeOut" }}
-                        className="absolute top-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
-                    >
-                        <span
-                            className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/60 text-[#2D2323]/80 text-[10px] md:text-xs tracking-[0.2em] uppercase font-bold animate-pulse"
-                            style={{ fontFamily: "var(--font-quicksand)" }}
-                        >
-                            {currentMemory.type === "giftbox"
-                                ? "Tap Gift to Open"
-                                : currentMemory.id === 3
-                                  ? "Tap Photo to View"
-                                  : currentMemory.id === 4
-                                    ? "Last but not least"
-                                    : "Tap Photo for Next"}
-                        </span>
-                    </motion.div>
+                    <AnimatePresence>
+                        {isAssetLoaded && (
+                            <motion.div
+                                initial={{ opacity: 0, y: -20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+                                className="absolute top-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+                            >
+                                <span
+                                    className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/60 text-[#2D2323]/80 text-[10px] md:text-xs tracking-[0.2em] uppercase font-bold animate-pulse"
+                                    style={{ fontFamily: "var(--font-quicksand)" }}
+                                >
+                                    {currentMemory.type === "giftbox"
+                                        ? "Tap Gift to Open"
+                                        : currentMemory.id === 3
+                                          ? "Tap Photo to View"
+                                          : currentMemory.id === 4
+                                            ? "Last but not least"
+                                            : "Tap Photo for Next"}
+                                </span>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
 
                     <div className="absolute inset-0 pointer-events-none z-30">
-                        {currentMemory.stickers.map((sticker, i) => (
-                            <motion.div
-                                key={`${currentMemory.id}-${sticker.id}`}
-                                className="absolute flex items-center justify-center select-none"
-                                style={{ top: sticker.top, left: sticker.left, right: sticker.right }}
-                                initial={{ opacity: 0, scale: 0, rotate: parseFloat(sticker.rotate) - 30 }}
-                                animate={{ opacity: 1, scale: 1, rotate: parseFloat(sticker.rotate), y: [0, -10, 0] }}
-                                transition={{
-                                    opacity: { duration: 0.5, ease: "easeOut" },
-                                    scale: { type: "spring", bounce: 0.5, duration: 0.8 },
-                                    y: { duration: 3 + (i % 2), repeat: Infinity, ease: "easeInOut", delay: i * 0.2 },
-                                }}
-                            >
-                                <div className="text-4xl md:text-6xl cursor-default pointer-events-auto hover:scale-110 transition-transform drop-shadow-lg">
-                                    {sticker.emoji}
-                                </div>
-                            </motion.div>
-                        ))}
+                        <AnimatePresence>
+                            {isAssetLoaded &&
+                                currentMemory.stickers.map((sticker, i) => (
+                                    <motion.div
+                                        key={`${currentMemory.id}-${sticker.id}`}
+                                        className="absolute flex items-center justify-center select-none"
+                                        style={{ top: sticker.top, left: sticker.left, right: sticker.right }}
+                                        initial={{ opacity: 0, scale: 0, rotate: parseFloat(sticker.rotate) - 30 }}
+                                        animate={{
+                                            opacity: 1,
+                                            scale: 1,
+                                            rotate: parseFloat(sticker.rotate),
+                                            y: [0, -10, 0],
+                                        }}
+                                        exit={{ opacity: 0, scale: 0 }}
+                                        transition={{
+                                            opacity: { duration: 0.5, ease: "easeOut" },
+                                            scale: { type: "spring", bounce: 0.5, duration: 0.8 },
+                                            y: {
+                                                duration: 3 + (i % 2),
+                                                repeat: Infinity,
+                                                ease: "easeInOut",
+                                                delay: i * 0.2,
+                                            },
+                                        }}
+                                    >
+                                        <div className="text-4xl md:text-6xl cursor-default pointer-events-auto hover:scale-110 transition-transform drop-shadow-lg">
+                                            {sticker.emoji}
+                                        </div>
+                                    </motion.div>
+                                ))}
+                        </AnimatePresence>
                     </div>
 
                     <div
@@ -538,6 +558,13 @@ export default function Home() {
                                             >
                                                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
                                                 <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
+                                                    {/* SPINNER FOR MULTI ITEM */}
+                                                    {!isAssetLoaded && (
+                                                        <div className="absolute inset-0 z-30 flex items-center justify-center bg-gray-100">
+                                                            <div className="w-8 h-8 border-4 border-[#2D2323]/20 border-t-[#2D2323]/60 rounded-full animate-spin" />
+                                                        </div>
+                                                    )}
+
                                                     {item.type === "video" ? (
                                                         <video
                                                             src={item.mediaPath}
@@ -545,15 +572,20 @@ export default function Home() {
                                                             loop
                                                             muted
                                                             playsInline
-                                                            className="w-full h-full object-cover animate-in fade-in duration-500"
+                                                            onLoadedData={() => setLoadedMultiCount(prev => prev + 1)}
+                                                            className={`w-full h-full object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                             style={{ backgroundColor: "#FFB7B2" }}
                                                         />
                                                     ) : (
-                                                        <img
+                                                        <Image
                                                             src={item.mediaPath}
-                                                            alt="Memory"
-                                                            className="w-full h-full object-cover animate-in fade-in duration-500"
-                                                            style={{ backgroundColor: "#FFB7B2" }}
+                                                            alt="Memory Item"
+                                                            fill
+                                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                                            priority
+                                                            onLoad={() => setLoadedMultiCount(prev => prev + 1)}
+                                                            unoptimized={item.mediaPath.endsWith(".gif")}
+                                                            className={`object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                         />
                                                     )}
                                                 </div>
@@ -573,11 +605,14 @@ export default function Home() {
                                         className="relative z-10 w-64 md:w-80 lg:w-96 bg-white p-3 md:p-4 pb-12 md:pb-16 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.15)] transition-all duration-500 cursor-pointer group select-none"
                                         style={{ transform: `rotate(${currentMemory.rotation})` }}
                                     >
+                                        {/* Decorative Background Images */}
                                         {currentMemory.decorativeImages?.map(img => (
-                                            <img
+                                            <Image
                                                 key={img.id}
                                                 src={img.mediaPath}
                                                 alt="Decorative Background"
+                                                width={200}
+                                                height={200}
                                                 className={`absolute w-32 md:w-48 z-[-1] pointer-events-none transition-transform duration-500 group-hover:scale-105 ${
                                                     img.position === "bottom-right"
                                                         ? "-bottom-16 -right-20 md:-bottom-24 md:-right-32"
@@ -590,6 +625,13 @@ export default function Home() {
                                         <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm transform rotate-2 z-20" />
 
                                         <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 relative">
+                                            {/* LOADING SPINNER */}
+                                            {!isAssetLoaded && (
+                                                <div className="absolute inset-0 z-30 flex items-center justify-center bg-gray-100">
+                                                    <div className="w-10 h-10 border-4 border-[#2D2323]/20 border-t-[#2D2323]/60 rounded-full animate-spin" />
+                                                </div>
+                                            )}
+
                                             {currentMemory.type === "video" ? (
                                                 <video
                                                     key={currentMemory.id}
@@ -598,20 +640,25 @@ export default function Home() {
                                                     loop
                                                     muted
                                                     playsInline
-                                                    className="w-full h-full object-cover animate-in fade-in duration-500"
+                                                    onLoadedData={() => setIsAssetLoaded(true)}
+                                                    className={`w-full h-full object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                     style={{ backgroundColor: "#FFB7B2" }}
                                                 />
                                             ) : (
-                                                <img
+                                                <Image
                                                     key={currentMemory.id}
                                                     src={currentMemory.mediaPath}
                                                     alt="Memory"
-                                                    className="w-full h-full object-cover animate-in fade-in duration-500"
-                                                    style={{ backgroundColor: "#FFB7B2" }}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                                    priority
+                                                    onLoad={() => setIsAssetLoaded(true)}
+                                                    unoptimized={currentMemory.mediaPath.endsWith(".gif")}
+                                                    className={`object-cover transition-opacity duration-700 ${isAssetLoaded ? "opacity-100" : "opacity-0"}`}
                                                 />
                                             )}
 
-                                            {!isLastMemory && (
+                                            {!isLastMemory && isAssetLoaded && (
                                                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
                                                     <span
                                                         className="text-white opacity-0 group-hover:opacity-100 font-medium tracking-widest uppercase transition-opacity duration-300"
@@ -626,65 +673,72 @@ export default function Home() {
                                 )}
                             </div>
 
-                            <div className="flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8 mb-6">
+                            <div className="flex flex-col items-center justify-start z-10 w-full px-6 text-center mt-8 mb-6 min-h-[150px]">
                                 <AnimatePresence mode="wait">
-                                    <motion.div
-                                        key={`text-block-${currentMemory.id}`}
-                                        initial={{ opacity: 0, y: 15 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -15 }}
-                                        transition={{ duration: 0.4, ease: "easeOut" }}
-                                        className="flex flex-col items-center w-full"
-                                    >
-                                        <h1
-                                            className="text-4xl md:text-6xl text-[#2D2323] mb-1 drop-shadow-sm"
-                                            style={{ fontFamily: "var(--font-dancing)" }}
+                                    {isAssetLoaded && (
+                                        <motion.div
+                                            key={`text-block-${currentMemory.id}`}
+                                            initial={{ opacity: 0, y: 15 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -15 }}
+                                            transition={{ duration: 0.4, ease: "easeOut" }}
+                                            className="flex flex-col items-center w-full"
                                         >
-                                            {currentMemory.title}
-                                        </h1>
-                                        <AnimatedTypewriter
-                                            text={currentMemory.caption}
-                                            delay={0.3}
-                                            className="text-[#2D2323] text-[11px] md:text-sm tracking-[0.2em] uppercase mt-2 leading-relaxed"
-                                            style={{ fontFamily: "var(--font-quicksand)" }}
-                                        />
-                                    </motion.div>
-                                </AnimatePresence>
+                                            <h1
+                                                className="text-4xl md:text-6xl text-[#2D2323] mb-1 drop-shadow-sm"
+                                                style={{ fontFamily: "var(--font-dancing)" }}
+                                            >
+                                                {currentMemory.title}
+                                            </h1>
+                                            {currentMemory.caption && (
+                                                <AnimatedTypewriter
+                                                    text={currentMemory.caption}
+                                                    delay={0.3}
+                                                    className="text-[#2D2323] text-[11px] md:text-sm tracking-[0.2em] uppercase mt-2 leading-relaxed"
+                                                    style={{ fontFamily: "var(--font-quicksand)" }}
+                                                />
+                                            )}
 
-                                {currentMemory.id === 3 && (
-                                    <motion.button
-                                        key={`next-btn-${currentMemory.id}`}
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: buttonAppearanceDelay, duration: 0.5 }}
-                                        onClick={handleNextMemory}
-                                        className="mt-6 bg-[#2D2323] text-white px-6 py-2.5 rounded-full text-[10px] md:text-xs tracking-[0.2em] uppercase shadow-lg hover:bg-[#2D2323]/80 hover:-translate-y-1 transition-all z-40 pointer-events-auto relative"
-                                        style={{ fontFamily: "var(--font-quicksand)" }}
-                                    >
-                                        Next➔
-                                    </motion.button>
-                                )}
+                                            {currentMemory.id === 3 && (
+                                                <motion.button
+                                                    key={`next-btn-${currentMemory.id}`}
+                                                    initial={{ opacity: 0, y: 10 }}
+                                                    animate={{ opacity: 1, y: 0 }}
+                                                    transition={{ delay: buttonAppearanceDelay, duration: 0.5 }}
+                                                    onClick={handleNextMemory}
+                                                    className="mt-6 bg-[#2D2323] text-white px-6 py-2.5 rounded-full text-[10px] md:text-xs tracking-[0.2em] uppercase shadow-lg hover:bg-[#2D2323]/80 hover:-translate-y-1 transition-all z-40 pointer-events-auto relative"
+                                                    style={{ fontFamily: "var(--font-quicksand)" }}
+                                                >
+                                                    Next➔
+                                                </motion.button>
+                                            )}
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
                             </div>
 
                             <div className="min-h-[40px] mt-4 relative z-20 flex items-center justify-center pb-8">
-                                {memoryIndex > 0 && (
-                                    <motion.button
-                                        key={`prev-btn-${currentMemory.id}`}
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        transition={{ delay: buttonAppearanceDelay, duration: 0.5 }}
-                                        onClick={handlePrevMemory}
-                                        className="text-xs uppercase tracking-widest text-[#2D2323]/50 hover:text-[#2D2323] transition-colors px-4 py-2 flex items-center gap-2"
-                                        style={{ fontFamily: "var(--font-quicksand)" }}
-                                    >
-                                        <span>←</span> Previous
-                                    </motion.button>
-                                )}
+                                <AnimatePresence>
+                                    {memoryIndex > 0 && isAssetLoaded && (
+                                        <motion.button
+                                            key={`prev-btn-${currentMemory.id}`}
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0 }}
+                                            transition={{ delay: buttonAppearanceDelay, duration: 0.5 }}
+                                            onClick={handlePrevMemory}
+                                            className="text-xs uppercase tracking-widest text-[#2D2323]/50 hover:text-[#2D2323] transition-colors px-4 py-2 flex items-center gap-2"
+                                            style={{ fontFamily: "var(--font-quicksand)" }}
+                                        >
+                                            <span>←</span> Previous
+                                        </motion.button>
+                                    )}
+                                </AnimatePresence>
                             </div>
                         </div>
                     </div>
 
-                    {currentMemory.id === 1 && (
+                    {currentMemory.id === 1 && isAssetLoaded && (
                         <div className="absolute inset-0 pointer-events-none z-50">
                             <FloatingBalloons />
                         </div>

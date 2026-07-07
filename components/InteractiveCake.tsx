@@ -127,7 +127,6 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                         style={{ fontFamily: "var(--font-dancing)" }}
                     >
                         <span className="text-3xl font-bold tracking-wider">{displayAge}</span>
-                        {/* <span className="text-lg opacity-60">/ 100</span> */}
                     </div>
                 </div>
 
@@ -140,7 +139,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
             </div>
 
             {/* UNIFORM HOLD BUTTON & TEXT SECTION */}
-            <div className="flex flex-col items-center justify-center gap-3 mt-2">
+            <div className="flex flex-col items-center justify-center gap-3 mt-4">
                 {/* TEXT UNDERNEATH THE BUTTON */}
                 <span
                     className="font-bold tracking-widest uppercase text-xs text-[#2D2323]/60 transition-colors duration-300"
@@ -149,7 +148,7 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                     {displayAge === 0 ? "Hold to Cut" : displayAge >= targetAge ? "Perfect!" : "Keep Holding..."}
                 </span>
 
-                <button
+                <motion.button
                     onPointerDown={handlePointerDown}
                     onPointerUp={handlePointerUp}
                     onPointerCancel={handlePointerCancel}
@@ -159,18 +158,46 @@ export default function InteractiveCake({ onBlowOut }: { onBlowOut: () => void }
                         e.preventDefault();
                         return false;
                     }}
-                    className="relative w-24 h-12 shadow-lg flex items-center justify-center transition-all duration-300 overflow-hidden group bg-gradient-to-r from-gray-100 via-gray-50 to-gray-200 border border-gray-300 hover:brightness-105 rounded-full"
+                    className="relative w-28 h-14 flex items-center justify-center rounded-full border border-gray-200 outline-none z-10"
+                    animate={
+                        isPressing
+                            ? {
+                                  y: 6, // Physically compresses downwards
+                                  scale: [0.96, 0.92, 0.96], // Heartbeat pulse while holding
+                                  boxShadow: "0px 0px 20px rgba(255, 183, 178, 0.8)", // Glowing aura
+                                  backgroundColor: "#FFF0F2", // Soft pink active state
+                              }
+                            : {
+                                  y: 0, // Rests high
+                                  scale: 1,
+                                  boxShadow: "0px 6px 0px #d1d5db, 0px 10px 15px rgba(0,0,0,0.1)", // 3D solid edge + drop shadow
+                                  backgroundColor: "#f9fafb", // Default light gray
+                              }
+                    }
+                    transition={
+                        isPressing
+                            ? {
+                                  scale: { repeat: Infinity, duration: 0.5, ease: "easeInOut" },
+                                  y: { type: "spring", stiffness: 400, damping: 20 },
+                                  backgroundColor: { duration: 0.2 },
+                                  boxShadow: { duration: 0.2 },
+                              }
+                            : { type: "spring", stiffness: 500, damping: 25 }
+                    }
                     style={{
                         touchAction: "manipulation",
                         WebkitUserSelect: "none",
                         userSelect: "none",
-                        transform: isPressing ? "scale(0.96)" : "scale(1)",
                     }}
                 >
-                    <span className="text-2xl drop-shadow-sm transition-transform duration-300 group-hover:-rotate-12 pointer-events-none">
+                    <motion.span
+                        className="text-2xl pointer-events-none drop-shadow-sm"
+                        animate={isPressing ? { rotate: -15, scale: 1.1 } : { rotate: 0, scale: 1 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                    >
                         🔪
-                    </span>
-                </button>
+                    </motion.span>
+                </motion.button>
             </div>
         </div>
     );
