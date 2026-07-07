@@ -288,7 +288,7 @@ export default function Home() {
 
             if (nextMemory.id === 1) {
                 setIsTransitioning(true);
-                setTransitionText("Ready for the main event?");
+                setTransitionText("Ready...");
 
                 setTimeout(() => setTransitionText("3..."), 1500);
                 setTimeout(() => setTransitionText("2..."), 2300);
@@ -456,7 +456,7 @@ export default function Home() {
                                     className="text-center"
                                 >
                                     <AnimatedTypewriter
-                                        text="Happy Birthday!! 🎉 🎉🥳"
+                                        text="Happy Birthday!! 🥳🎉🎉"
                                         className="font-dancing text-[5rem] md:text-[8rem] text-[#2D2323] drop-shadow-xl"
                                         style={{ fontFamily: "var(--font-dancing)", lineHeight: "1.2" }}
                                     />
