@@ -5,8 +5,8 @@ import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import FloatingBalloons from "../components/FloatingBalloons";
-import InteractiveCake from "../components/InteractiveCake";
+import FloatingBalloons from "../../components/FloatingBalloons";
+import InteractiveCake from "../../components/InteractiveCake";
 
 type MemoryItem = {
     id: string | number;
