@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Dancing_Script, Quicksand } from "next/font/google";
 import "./globals.css";
 // Removed the CustomCursor import
-
+import { Analytics } from "@vercel/analytics/next"
 const dancingScript = Dancing_Script({
     subsets: ["latin"],
     variable: "--font-dancing-script",
@@ -32,6 +32,7 @@ export default function RootLayout({
             >
                 {/* Removed <CustomCursor /> here */}
                 {children}
+                <Analytics/>
             </body>
         </html>
     );
