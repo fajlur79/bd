@@ -4,7 +4,6 @@ import Link from "next/link";
 
 export default function Home() {
   const handleWhatsAppClick = () => {
-    // Base64 encoded "917980449593" so it doesn't sit in plain text in the HTML source
     const decodedNumber = atob("OTE3OTgwNDQ5NTkz");
     const message = encodeURIComponent("Yo!!");
     window.open(
@@ -22,10 +21,11 @@ export default function Home() {
         </h1>
 
         <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed">
-          If you missed me, then just say so!. All you have to do is send me a text.
+          You shouldn't be here. Since you are here i am guessing that you missed me or in your language "majhe majhe just..."
+          Is that so then you don't have to make things complicated. You know where to find me. 
         </p>
 
-        <div className="pt-4 flex flex-col items-center gap-3">
+        {/* <div className="pt-4 flex flex-col items-center gap-3">
           <button
             type="button"
             onClick={handleWhatsAppClick}
@@ -42,7 +42,7 @@ export default function Home() {
           </button>
           <span className="text-xs text-neutral-500">Tap to send &ldquo;Yo!!&rdquo;</span>
         </div>
-      </div>
+      </div> */}
 
       <footer className="fixed bottom-6 text-xs text-neutral-600 hover:text-neutral-400 transition-colors">
         <Link href="/archive">View archive</Link>
