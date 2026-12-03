@@ -1,8 +1,8 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Dancing_Script, Quicksand } from "next/font/google";
 import "./globals.css";
-// Removed the CustomCursor import
-import { Analytics } from "@vercel/analytics/next"
+
 const dancingScript = Dancing_Script({
     subsets: ["latin"],
     variable: "--font-dancing-script",
@@ -27,12 +27,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className={`${dancingScript.variable} ${quicksand.variable}`}>
-            <body
-                className={`font-sans antialiased bg-[#12121F] text-[#2D2323] selection:bg-[#FFB7B2] selection:text-white transition-colors duration-1000 overflow-hidden`}
-            >
-                {/* Removed <CustomCursor /> here */}
+            <body className="font-sans antialiased bg-[#12121F] text-neutral-100 selection:bg-[#FFB7B2] selection:text-white transition-colors duration-1000 overflow-x-hidden">
                 {children}
-                <Analytics/>
+                <Analytics />
             </body>
         </html>
     );

@@ -3,29 +3,24 @@
 import Link from "next/link";
 
 export default function Home() {
-  const handleWhatsAppClick = () => {
-    const decodedNumber = atob("OTE3OTgwNDQ5NTkz");
-    const message = encodeURIComponent("Yo!!");
-    window.open(
-      `https://wa.me/${decodedNumber}?text=${message}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
+    const handleWhatsAppClick = () => {
+        const decodedNumber = atob("OTE3OTgwNDQ5NTkz");
+        const message = encodeURIComponent("Yo!!");
+        window.open(`https://wa.me/${decodedNumber}?text=${message}`, "_blank", "noopener,noreferrer");
+    };
 
-  return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-neutral-950 text-neutral-100 px-6 text-center selection:bg-emerald-500/30">
-      <div className="max-w-md space-y-6">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-          Why are you here????
-        </h1>
+    return (
+        <main className="min-h-screen flex flex-col items-center justify-center bg-neutral-950 text-neutral-100 px-6 text-center selection:bg-emerald-500/30">
+            <div className="max-w-md space-y-6">
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Why are you here????</h1>
 
-        <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed">
-          You shouldn't be here. Since you are here i am guessing that you missed me or in your language "majhe majhe just..."
-          Is that so then you don't have to make things complicated. You know where to find me. 
-        </p>
+                <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed">
+                    You shouldn&apos;t be here. Since you are here i am guessing that you missed me or in your language
+                    &ldquo;majhe majhe just...&rdquo; Is that so then you don&apos;t have to make things complicated.
+                    You know where to find me.
+                </p>
 
-        {/* <div className="pt-4 flex flex-col items-center gap-3">
+                {/* <div className="pt-4 flex flex-col items-center gap-3">
           <button
             type="button"
             onClick={handleWhatsAppClick}
@@ -41,12 +36,12 @@ export default function Home() {
             </svg>
           </button>
           <span className="text-xs text-neutral-500">Tap to send &ldquo;Yo!!&rdquo;</span>
-        </div>
-      </div> */}
+        </div> */}
+            </div>
 
-      <footer className="fixed bottom-6 text-xs text-neutral-600 hover:text-neutral-400 transition-colors">
-        <Link href="/archive">View archive</Link>
-      </footer>
-    </main>
-  );
+            <footer className="fixed bottom-6 text-xs text-neutral-600 hover:text-neutral-400 transition-colors">
+                <Link href="/archive">View archive</Link>
+            </footer>
+        </main>
+    );
 }
